@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="SmartDesk Pro">
   <meta name="theme-color" content="#1d4ed8">
-  <title>SmartDesk Pro v6.0 - Coaching & Clinic Manager</title>
+  <title>SmartDesk Pro v6.1 - Coaching & Clinic Manager</title>
   <style>
     :root {
       --primary: #1d4ed8;
@@ -157,7 +157,7 @@
       flex-wrap: wrap; gap: 10px;
     }
     .record-item.is-overdue { border-left: 4px solid var(--danger); }
-    .record-item.is-archived { border-left: 4px solid #64748b; opacity: 0.88; }
+    .record-item.is-archived { border-left: 4px solid #64748b; opacity: 0.92; }
     .rec-info { flex: 1; min-width: 220px; }
     .rec-name { font-weight: 700; font-size: 0.98rem; }
     .rec-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; line-height: 1.5; }
@@ -185,6 +185,7 @@
     .btn-edit { background: var(--warning); }
     .btn-archive { background: #64748b; }
     .btn-restore { background: #0d9488; }
+    .btn-delete { background: #dc2626; }
     .btn-att-p { background: #15803d; min-width: 30px; }
     .btn-att-a { background: #b91c1c; min-width: 30px; }
 
@@ -238,7 +239,7 @@
       <img id="headerLogoImg" class="header-logo" alt="Logo">
       <div class="brand">
         <span id="bizNameDisplay">SmartDesk Pro</span>
-        <small id="bizSubDisplay">कोचिंग क्लास आणि क्लिनिक मॅनेजर v6.0</small>
+        <small id="bizSubDisplay">कोचिंग क्लास आणि क्लिनिक मॅनेजर v6.1</small>
       </div>
     </div>
     <div class="top-actions">
@@ -418,7 +419,7 @@
       empty: "कोणतीही नोंद आढळली नाही.",
       paidBadge: "पूर्ण जमा", partialBadge: "अर्धवट जमा", pendingBadge: "बाकी आहे",
       wa: "व्हॉट्सॲप", markFullPaid: "पूर्ण जमा",
-      archiveBtn: "📦", restoreBtn: "↩️ Restore",
+      archiveBtn: "📦", restoreBtn: "↩️ Restore", deleteBtn: "🗑️ Delete",
       waMsgCoaching: (b, n, total, paid, bal) => `नमस्कार ${n}, *${b}* कडून आपल्या फीचा तपशील: एकूण फी ₹${total}, जमा ₹${paid}, शिल्लक ₹${bal}. कृपया शिल्लक फी भरून सहकार्य करावे. धन्यवाद!`,
       waMsgClinic: (b, n, d, bal) => `नमस्कार ${n}, *${b}* मध्ये आपली अपॉइंटमेंट (${d}) निश्चित आहे. शिल्लक फी: ₹${bal}. कृपया वेळेत यावे. धन्यवाद!`
     },
@@ -435,7 +436,7 @@
       empty: "कोई रिकॉर्ड नहीं मिला।",
       paidBadge: "पूरा जमा", partialBadge: "आंशिक जमा", pendingBadge: "बकाया है",
       wa: "व्हाट्सएप", markFullPaid: "पूरा जमा",
-      archiveBtn: "📦", restoreBtn: "↩️ Restore",
+      archiveBtn: "📦", restoreBtn: "↩️ Restore", deleteBtn: "🗑️ Delete",
       waMsgCoaching: (b, n, total, paid, bal) => `नमस्ते ${n}, *${b}* से आपकी फीस: कुल ₹${total}, जमा ₹${paid}, बाकी ₹${bal}। कृपया जल्द जमा करें। धन्यवाद!`,
       waMsgClinic: (b, n, d, bal) => `नमस्ते ${n}, *${b}* में आपकी अपॉइंटमेंट (${d}) कन्फर्म है। बाकी फीस: ₹${bal}। धन्यवाद!`
     },
@@ -452,13 +453,13 @@
       empty: "No records found.",
       paidBadge: "PAID", partialBadge: "PARTIAL", pendingBadge: "PENDING",
       wa: "WhatsApp", markFullPaid: "Mark Paid",
-      archiveBtn: "📦", restoreBtn: "↩️ Restore",
+      archiveBtn: "📦", restoreBtn: "↩️ Restore", deleteBtn: "🗑️ Delete",
       waMsgCoaching: (b, n, total, paid, bal) => `Hello ${n}, your fee summary at *${b}*: Total ₹${total}, Paid ₹${paid}, Balance ₹${bal}. Thank you!`,
       waMsgClinic: (b, n, d, bal) => `Hello ${n}, your appointment (${d}) at *${b}* is confirmed. Balance due: ₹${bal}. Thank you!`
     }
   };
 
-  let config = JSON.parse(localStorage.getItem('smartdesk_config') || '{"bizName":"SmartDesk Pro","bizSub":"कोचिंग क्लास आणि क्लिनिक मॅनेजर v6.0","pin":"1234","upi":"","logo":"","dark":false}');
+  let config = JSON.parse(localStorage.getItem('smartdesk_config') || '{"bizName":"SmartDesk Pro","bizSub":"कोचिंग क्लास आणि क्लिनिक मॅनेजर v6.1","pin":"1234","upi":"","logo":"","dark":false}');
   let records = JSON.parse(localStorage.getItem('smartdesk_v6_records') || '[]');
   let state = { lang: 'mr', mode: 'coaching' };
 
@@ -683,8 +684,15 @@
   function toggleArchive(id) {
     const r = records.find(x => x.id === id);
     if (!r) return;
-    if (!r.archived && !confirm('ही नोंद अर्काइव्ह (Archive) मध्ये हलवायची का? (डेटा सुरक्षित राहील)')) return;
+    if (!r.archived && !confirm('ही नोंद अर्काइव्ह (Archive) मध्ये हलवायची का? (तिथे जाऊन ती कायमची डिलीटही करता येईल)')) return;
     r.archived = !r.archived;
+    saveAll();
+    renderRecords();
+  }
+
+  function deletePermanently(id) {
+    if (!confirm('ही नोंद कायमची डिलीट करायची का? ती पुन्हा परत मिळणार नाही!')) return;
+    records = records.filter(x => x.id !== id);
     saveAll();
     renderRecords();
   }
@@ -838,6 +846,7 @@
         <div class="rec-actions">
           ${r.archived ? `
             <button class="btn-sm btn-restore" onclick="toggleArchive(${r.id})">${t.restoreBtn}</button>
+            <button class="btn-sm btn-delete" onclick="deletePermanently(${r.id})">${t.deleteBtn}</button>
           ` : `
             ${r.type === 'coaching' ? `
               <button class="btn-sm btn-att-p" onclick="markAttendance(${r.id}, 'P')" title="हजर">P</button>
