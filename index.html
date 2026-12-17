@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SmartDesk Pro">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>SmartDesk Pro v6.0 - Coaching & Clinic Manager</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --item-bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --input-bg: #ffffff;
+    }
+    body.dark-mode {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --item-bg: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --input-bg: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 50px; transition: background 0.2s, color 0.2s; }
+
+    /* Login Overlay */
+    #lockScreen {
+      position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 16px;
+    }
+    .lock-box {
+      background: white; color: #0f172a; padding: 28px 22px; border-radius: 18px; width: 100%; max-width: 340px;
+      text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .lock-box h2 { font-size: 1.4rem; color: var(--primary); margin-bottom: 6px; }
+    .lock-box p { font-size: 0.85rem; color: #64748b; margin-bottom: 18px; }
+    .pin-input {
+      width: 100%; text-align: center; font-size: 1.5rem; letter-spacing: 8px; padding: 10px;
+      border: 2px solid #cbd5e1; border-radius: 10px; margin-bottom: 14px; outline: none; background: #fff; color: #0f172a;
+    }
+    .pin-input:focus { border-color: var(--primary); }
+
+    /* Header */
+    header {
+      background: var(--primary); color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 960px; margin: 0 auto; gap: 10px; flex-wrap: wrap; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .header-logo { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; background: white; display: none; border: 1px solid rgba(255,255,255,0.4); }
+    .brand { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
+    .brand small { display: block; font-size: 0.72rem; font-weight: 400; opacity: 0.88; }
+    .top-actions { display: flex; gap: 6px; align-items: center; }
+    select.top-select, .icon-btn {
+      background: rgba(255,255,255,0.18); color: white; border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 10px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; outline: none;
+    }
+    select.top-select option { color: #000; }
+
+    .container { max-width: 960px; margin: 14px auto; padding: 0 12px; }
+
+    /* Mode Switch */
+    .mode-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px;
+      background: var(--border); padding: 4px; border-radius: 12px;
+    }
+    .mode-btn {
+      padding: 10px; border: none; background: transparent; border-radius: 9px;
+      font-weight: 700; cursor: pointer; color: var(--muted); font-size: 0.9rem;
+    }
+    .mode-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-card {
+      background: var(--card); padding: 14px 10px; border-radius: 12px; border: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
+    .text-green { color: var(--success); }
+    .text-red { color: var(--danger); }
+    .text-blue { color: var(--primary); }
+    body.dark-mode .text-blue { color: #60a5fa; }
+
+    /* Monthly Revenue Card */
+    .rev-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: white; border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .rev-title { font-size: 0.8rem; opacity: 0.82; margin-bottom: 2px; }
+    .rev-main { font-size: 1.25rem; font-weight: 800; color: #4ade80; }
+    .rev-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .rev-pill { background: rgba(255,255,255,0.12); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
+
+    /* Cards */
+    .card {
+      background: var(--card); border-radius: 14px; padding: 16px; border: 1px solid var(--border);
+      margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .stat-val { font-size: 1.05rem; } }
+    
+    .input-voice-wrap { position: relative; display: flex; align-items: center; }
+    .input-voice-wrap input { padding-right: 40px; }
+    .mic-btn {
+      position: absolute; right: 6px; background: var(--border); color: var(--text); border: none; border-radius: 6px;
+      width: 30px; height: 30px; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
+    }
+    .mic-btn.listening { background: #dc2626; color: white; animation: pulse 1s infinite; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+    input, select.form-input {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.92rem; outline: none; background: var(--input-bg); color: var(--text);
+    }
+    input:focus, select.form-input:focus { border-color: var(--primary); }
+
+    .btn-primary {
+      width: 100%; background: var(--primary); color: white; border: none; padding: 12px;
+      border-radius: 8px; font-size: 0.98rem; font-weight: 700; margin-top: 12px; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: var(--item-bg); color: var(--text); border: 1px solid var(--border); padding: 7px 11px;
+      border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-bulk {
+      background: #16a34a; color: white; border: none; padding: 7px 12px;
+      border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* Filter row */
+    .filter-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .filter-row input { flex: 1; min-width: 160px; }
+    .filter-row select { width: auto; min-width: 155px; }
+
+    /* List items */
+    .record-item {
+      background: var(--item-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .record-item.is-overdue { border-left: 4px solid var(--danger); }
+    .record-item.is-archived { border-left: 4px solid #64748b; opacity: 0.88; }
+    .rec-info { flex: 1; min-width: 220px; }
+    .rec-name { font-weight: 700; font-size: 0.98rem; }
+    .rec-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 0.72rem;
+      font-weight: 700; margin-top: 5px; margin-right: 4px;
+    }
+    .badge-paid { background: #dcfce7; color: #166534; }
+    .badge-partial { background: #fef3c7; color: #92400e; }
+    .badge-pending { background: #fee2e2; color: #991b1b; }
+    .badge-mode { background: #e0f2fe; color: #0369a1; }
+    .badge-overdue { background: #991b1b; color: #fff; }
+    .badge-archived { background: #475569; color: #fff; }
+    .badge-att-p { background: #16a34a; color: #fff; }
+    .badge-att-a { background: #dc2626; color: #fff; }
+
+    .rec-actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .btn-sm {
+      border: none; padding: 7px 9px; border-radius: 7px; font-size: 0.78rem;
+      font-weight: 600; cursor: pointer; color: white;
+    }
+    .btn-wa { background: #16a34a; }
+    .btn-toggle { background: #2563eb; }
+    .btn-print { background: #475569; }
+    .btn-edit { background: var(--warning); }
+    .btn-archive { background: #64748b; }
+    .btn-restore { background: #0d9488; }
+    .btn-att-p { background: #15803d; min-width: 30px; }
+    .btn-att-a { background: #b91c1c; min-width: 30px; }
+
+    .empty-state { text-align: center; padding: 28px; color: var(--muted); font-size: 0.9rem; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 500;
+      display: none; justify-content: center; align-items: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--card); color: var(--text); width: 100%; max-width: 460px; border-radius: 14px; padding: 20px;
+      max-height: 92vh; overflow-y: auto; border: 1px solid var(--border);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .receipt-box { border: 2px dashed #94a3b8; padding: 16px; border-radius: 10px; background: #fff; color: #0f172a; }
+    .receipt-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; }
+    .receipt-logo { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; margin-bottom: 6px; border: 1px solid #e2e8f0; }
+    .qr-wrap { text-align: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+    .qr-wrap img { width: 140px; height: 140px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px; }
+
+    .bulk-item {
+      display: flex; justify-content: space-between; align-items: center; padding: 10px;
+      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--item-bg); gap: 8px;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receiptPrintArea, #receiptPrintArea * { visibility: visible; }
+      #receiptPrintArea { position: fixed; inset: 0; padding: 24px; background: white; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PIN Lock Screen -->
+<div id="lockScreen">
+  <div class="lock-box">
+    <h2 id="lockTitle">SmartDesk Pro</h2>
+    <p id="lockSub">लॉगिन करण्यासाठी PIN टाका (डिफॉल्ट: 1234)</p>
+    <input type="password" id="pinField" class="pin-input" maxlength="6" placeholder="••••">
+    <button class="btn-primary" onclick="unlockApp()">अनलॉक करा</button>
+    <div id="lockErr" style="color:#dc2626; font-size:0.82rem; margin-top:8px;"></div>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-top">
+    <div class="brand-wrap">
+      <img id="headerLogoImg" class="header-logo" alt="Logo">
+      <div class="brand">
+        <span id="bizNameDisplay">SmartDesk Pro</span>
+        <small id="bizSubDisplay">कोचिंग क्लास आणि क्लिनिक मॅनेजर v6.0</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <select class="top-select" id="langSelect" onchange="changeLang()">
+        <option value="mr">मराठी</option>
+        <option value="hi">हिंदी</option>
+        <option value="en">English</option>
+      </select>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Dark Mode">🌙</button>
+      <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+      <button class="icon-btn" onclick="lockApp()" title="Lock">🔒</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Mode Switch -->
+  <div class="mode-bar">
+    <button class="mode-btn active" id="modeCoaching" onclick="setMode('coaching')">🎓 कोचिंग क्लास</button>
+    <button class="mode-btn" id="modeClinic" onclick="setMode('clinic')">🏥 क्लिनिक / डॉक्टर</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-lbl" id="lblTotal">सक्रिय नोंदी</div>
+      <div class="stat-val text-blue" id="statTotal">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl" id="lblCollected">जमा रक्कम</div>
+      <div class="stat-val text-green" id="statPaid">₹0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl" id="lblPending">शिल्लक रक्कम</div>
+      <div class="stat-val text-red" id="statPending">₹0</div>
+    </div>
+  </div>
+
+  <!-- Monthly Revenue Summary -->
+  <div class="rev-card">
+    <div>
+      <div class="rev-title" id="revMonthLabel">या महिन्याचे उत्पन्न</div>
+      <div class="rev-main" id="revMonthTotal">₹0 जमा</div>
+    </div>
+    <div class="rev-pills">
+      <div class="rev-pill" id="revCash">💵 Cash: ₹0</div>
+      <div class="rev-pill" id="revUpi">📱 UPI/Card: ₹0</div>
+      <div class="rev-pill" id="revOverdueCount" style="background:rgba(220,38,38,0.35);">⚠️ Overdue: 0</div>
+      <div class="rev-pill" id="revArchivedCount" style="background:rgba(100,116,139,0.4);">📦 Archive: 0</div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Form -->
+  <div class="card">
+    <div class="card-title">
+      <span id="formTitle">नवीन विद्यार्थी जोडा</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn-bulk" onclick="openBulkModal()">📲 बल्क रिमाइंडर</button>
+        <button class="btn-secondary" onclick="exportCSV()">📥 CSV</button>
+        <button class="btn-secondary" onclick="backupJSON()">💾 Backup</button>
+        <button class="btn-secondary" onclick="document.getElementById('restoreFile').click()">♻️ Restore</button>
+        <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="restoreJSON(event)">
+      </div>
+    </div>
+    <input type="hidden" id="editId">
+    <div class="form-grid">
+      <div class="input-voice-wrap">
+        <input type="text" id="inName" placeholder="पूर्ण नाव">
+        <button type="button" class="mic-btn" onclick="startVoice('inName', this)" title="बोलून लिहा">🎤</button>
+      </div>
+      <input type="tel" id="inPhone" placeholder="मोबाईल नंबर (10 अंकी)">
+      <input type="text" id="inDetail" placeholder="बॅच / इयत्ता">
+      <input type="date" id="inDate">
+      <input type="number" id="inTotalAmount" placeholder="एकूण फी / रक्कम (₹)">
+      <input type="number" id="inPaidAmount" placeholder="जमा केलेली रक्कम (₹) - हप्ता">
+      <select class="form-input" id="inPayMode">
+        <option value="UPI">UPI / Online</option>
+        <option value="Cash">कॅश (Cash)</option>
+        <option value="Card">कार्ड / इतर</option>
+      </select>
+      <div class="input-voice-wrap">
+        <input type="text" id="inNote" placeholder="नोट / फॉलो-अप (ऐच्छिक)">
+        <button type="button" class="mic-btn" onclick="startVoice('inNote', this)" title="बोलून लिहा">🎤</button>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-primary" onclick="saveRecord()" id="btnSave">+ नोंद सेव्ह करा</button>
+      <button class="btn-secondary" style="margin-top:12px; display:none;" id="btnCancelEdit" onclick="resetForm()">रद्द करा</button>
+    </div>
+  </div>
+
+  <!-- Records List -->
+  <div class="card">
+    <div class="card-title" id="listTitle">नोंदींची यादी (Zero-Delete Archive सुरक्षित)</div>
+    <div class="filter-row">
+      <input type="text" id="searchInput" oninput="renderRecords()" placeholder="नाव किंवा मोबाईलने शोधा...">
+      <select class="form-input" id="filterStatus" onchange="renderRecords()">
+        <option value="all">सर्व सक्रिय (Active)</option>
+        <option value="today">आजच्या (Today)</option>
+        <option value="overdue">⚠️ Overdue (30+ दिवस)</option>
+        <option value="paid">पूर्ण जमा (Paid)</option>
+        <option value="partial">अर्धवट जमा (Partial)</option>
+        <option value="pending">बाकी (Pending)</option>
+        <option value="archived">📦 Archive (अर्काइव्ह)</option>
+      </select>
+    </div>
+    <div id="recordsList"></div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-bg" id="settingsModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>⚙️ सेटिंग्ज, लोगो आणि UPI</h3>
+      <button class="btn-secondary" onclick="closeModal('settingsModal')">✕</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <label style="font-size:0.8rem; font-weight:600;">व्यवसायाचा लोगो (Logo Upload)</label>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input type="file" id="setLogoFile" accept="image/*" onchange="handleLogoUpload(event)" style="font-size:0.8rem;">
+        <button class="btn-secondary" onclick="removeLogo()" type="button">काढा</button>
+      </div>
+      <label style="font-size:0.8rem; font-weight:600;">व्यवसायाचे नाव (Business Name)</label>
+      <input type="text" id="setBizName" placeholder="उदा. समर्थ कोचिंग क्लासेस">
+      <label style="font-size:0.8rem; font-weight:600;">पत्ता / मोबाईल नंबर</label>
+      <input type="text" id="setBizSub" placeholder="उदा. पुणे | मो. 9876543210">
+      <label style="font-size:0.8rem; font-weight:600;">तुमचा UPI ID (QR कोडसाठी)</label>
+      <input type="text" id="setUpi" placeholder="उदा. name@upi किंवा 9876543210@ybl">
+      <label style="font-size:0.8rem; font-weight:600;">लॉगिन PIN</label>
+      <input type="text" id="setPin" maxlength="6" placeholder="डिफॉल्ट: 1234">
+      <button class="btn-primary" onclick="saveSettings()">सेटिंग्ज सेव्ह करा</button>
+    </div>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
+<div class="modal-bg" id="receiptModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🧾 पेमेंट पावती (Receipt)</h3>
+      <button class="btn-secondary" onclick="closeModal('receiptModal')">✕</button>
+    </div>
+    <div id="receiptPrintArea">
+      <div class="receipt-box" id="receiptContent"></div>
+    </div>
+    <button class="btn-primary" onclick="window.print()">🖨️ प्रिंट / PDF सेव्ह करा</button>
+  </div>
+</div>
+
+<!-- Bulk Reminder Modal -->
+<div class="modal-bg" id="bulkModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>📲 बल्क व्हॉट्सॲप रिमाइंडर यादी</h3>
+      <button class="btn-secondary" onclick="closeModal('bulkModal')">✕</button>
+    </div>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+      खालील सर्व बाकी/अर्धवट पेमेंट असलेल्यांना एका क्लिकवर मेसेज पाठवा:
+    </p>
+    <div id="bulkList"></div>
+  </div>
+</div>
+
+<script>
+  const i18n = {
+    mr: {
+      coachingBtn: "🎓 कोचिंग क्लास", clinicBtn: "🏥 क्लिनिक / डॉक्टर",
+      totalLbl: "सक्रिय नोंदी", collectedLbl: "जमा रक्कम", pendingLbl: "शिल्लक रक्कम",
+      formCoaching: "नवीन विद्यार्थी जोडा", formClinic: "नवीन पेशंट / अपॉइंटमेंट",
+      editTitle: "नोंद अपडेट करा", namePh: "पूर्ण नाव", phonePh: "मोबाईल नंबर (10 अंकी)",
+      detailCoaching: "बॅच / इयत्ता (उदा. 10th Maths)", detailClinic: "वेळ / तक्रार (उदा. 10:30 AM - तपासणी)",
+      totalAmtPh: "एकूण फी / रक्कम (₹)", paidAmtPh: "जमा रक्कम / हप्ता (₹)",
+      notePh: "नोट / फॉलो-अप (ऐच्छिक)",
+      btnSave: "+ नोंद सेव्ह करा", btnUpdate: "✓ बदल सेव्ह करा",
+      listTitle: "नोंदींची यादी (Zero-Delete Archive सुरक्षित)", searchPh: "नाव किंवा मोबाईलने शोधा...",
+      empty: "कोणतीही नोंद आढळली नाही.",
+      paidBadge: "पूर्ण जमा", partialBadge: "अर्धवट जमा", pendingBadge: "बाकी आहे",
+      wa: "व्हॉट्सॲप", markFullPaid: "पूर्ण जमा",
+      archiveBtn: "📦", restoreBtn: "↩️ Restore",
+      waMsgCoaching: (b, n, total, paid, bal) => `नमस्कार ${n}, *${b}* कडून आपल्या फीचा तपशील: एकूण फी ₹${total}, जमा ₹${paid}, शिल्लक ₹${bal}. कृपया शिल्लक फी भरून सहकार्य करावे. धन्यवाद!`,
+      waMsgClinic: (b, n, d, bal) => `नमस्कार ${n}, *${b}* मध्ये आपली अपॉइंटमेंट (${d}) निश्चित आहे. शिल्लक फी: ₹${bal}. कृपया वेळेत यावे. धन्यवाद!`
+    },
+    hi: {
+      coachingBtn: "🎓 कोचिंग क्लास", clinicBtn: "🏥 क्लिनिक / डॉक्टर",
+      totalLbl: "सक्रिय रिकॉर्ड्स", collectedLbl: "जमा राशि", pendingLbl: "बाकी राशि",
+      formCoaching: "नया छात्र जोड़ें", formClinic: "नया मरीज / अपॉइंटमेंट",
+      editTitle: "रिकॉर्ड अपडेट करें", namePh: "पूरा नाम", phonePh: "मोबाइल नंबर (10 अंक)",
+      detailCoaching: "बैच / कक्षा (उदा. 10th Maths)", detailClinic: "समय / समस्या (उदा. 10:30 AM - चेकअप)",
+      totalAmtPh: "कुल फीस / राशि (₹)", paidAmtPh: "जमा राशि / किस्त (₹)",
+      notePh: "नोट / फॉलो-अप (वैकल्पिक)",
+      btnSave: "+ रिकॉर्ड सेव करें", btnUpdate: "✓ बदलाव सेव करें",
+      listTitle: "रिकॉर्ड्स की सूची (Zero-Delete Archive)", searchPh: "नाम या मोबाइल से खोजें...",
+      empty: "कोई रिकॉर्ड नहीं मिला।",
+      paidBadge: "पूरा जमा", partialBadge: "आंशिक जमा", pendingBadge: "बकाया है",
+      wa: "व्हाट्सएप", markFullPaid: "पूरा जमा",
+      archiveBtn: "📦", restoreBtn: "↩️ Restore",
+      waMsgCoaching: (b, n, total, paid, bal) => `नमस्ते ${n}, *${b}* से आपकी फीस: कुल ₹${total}, जमा ₹${paid}, बाकी ₹${bal}। कृपया जल्द जमा करें। धन्यवाद!`,
+      waMsgClinic: (b, n, d, bal) => `नमस्ते ${n}, *${b}* में आपकी अपॉइंटमेंट (${d}) कन्फर्म है। बाकी फीस: ₹${bal}। धन्यवाद!`
+    },
+    en: {
+      coachingBtn: "🎓 Coaching Class", clinicBtn: "🏥 Clinic / Doctor",
+      totalLbl: "Active Records", collectedLbl: "Collected", pendingLbl: "Balance Due",
+      formCoaching: "Add New Student", formClinic: "Add Patient / Appointment",
+      editTitle: "Update Record", namePh: "Full Name", phonePh: "Mobile Number (10 digits)",
+      detailCoaching: "Batch / Class (e.g. 10th Maths)", detailClinic: "Time / Reason (e.g. 10:30 AM - Checkup)",
+      totalAmtPh: "Total Fee / Amount (₹)", paidAmtPh: "Paid Amount / Installment (₹)",
+      notePh: "Note / Follow-up (optional)",
+      btnSave: "+ Save Record", btnUpdate: "✓ Save Changes",
+      listTitle: "Records (Zero-Delete Archive Enabled)", searchPh: "Search by name or phone...",
+      empty: "No records found.",
+      paidBadge: "PAID", partialBadge: "PARTIAL", pendingBadge: "PENDING",
+      wa: "WhatsApp", markFullPaid: "Mark Paid",
+      archiveBtn: "📦", restoreBtn: "↩️ Restore",
+      waMsgCoaching: (b, n, total, paid, bal) => `Hello ${n}, your fee summary at *${b}*: Total ₹${total}, Paid ₹${paid}, Balance ₹${bal}. Thank you!`,
+      waMsgClinic: (b, n, d, bal) => `Hello ${n}, your appointment (${d}) at *${b}* is confirmed. Balance due: ₹${bal}. Thank you!`
+    }
+  };
+
+  let config = JSON.parse(localStorage.getItem('smartdesk_config') || '{"bizName":"SmartDesk Pro","bizSub":"कोचिंग क्लास आणि क्लिनिक मॅनेजर v6.0","pin":"1234","upi":"","logo":"","dark":false}');
+  let records = JSON.parse(localStorage.getItem('smartdesk_v6_records') || '[]');
+  let state = { lang: 'mr', mode: 'coaching' };
+
+  document.getElementById('inDate').valueAsDate = new Date();
+  if (config.dark) {
+    document.body.classList.add('dark-mode');
+    document.getElementById('themeBtn').innerText = '☀️';
+  }
+
+  function getAmounts(r) {
+    const total = Number(r.totalAmount ?? r.amount ?? 0);
+    const paid = Number(r.paidAmount ?? (r.status === 'paid' ? total : 0));
+    const bal = Math.max(0, total - paid);
+    let status = 'pending';
+    if (total > 0 && bal === 0) status = 'paid';
+    else if (paid > 0 && bal > 0) status = 'partial';
+    return { total, paid, bal, status };
+  }
+
+  function toggleTheme() {
+    config.dark = !config.dark;
+    document.body.classList.toggle('dark-mode', config.dark);
+    document.getElementById('themeBtn').innerText = config.dark ? '☀️' : '🌙';
+    saveAll();
+  }
+
+  function saveAll() {
+    localStorage.setItem('smartdesk_v6_records', JSON.stringify(records));
+    localStorage.setItem('smartdesk_config', JSON.stringify(config));
+  }
+
+  function unlockApp() {
+    const entered = document.getElementById('pinField').value.trim();
+    if (entered === config.pin) {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('lockErr').innerText = '';
+    } else {
+      document.getElementById('lockErr').innerText = 'चुकीचा PIN! पुन्हा प्रयत्न करा.';
+    }
+  }
+  function lockApp() {
+    document.getElementById('pinField').value = '';
+    document.getElementById('lockScreen').style.display = 'flex';
+  }
+
+  function startVoice(targetId, btn) {
+    const inputEl = document.getElementById(targetId);
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRec) {
+      inputEl.focus();
+      alert('या ब्राउझरमध्ये थेट माईक सपोर्ट नाही. कृपया कीबोर्डवरील 🎤 (Mic) बटन दाबून बोला!');
+      return;
+    }
+
+    try {
+      const rec = new SpeechRec();
+      rec.lang = state.lang === 'mr' ? 'mr-IN' : (state.lang === 'hi' ? 'hi-IN' : 'en-IN');
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      btn.classList.add('listening');
+
+      rec.onresult = (e) => {
+        const text = e.results[0][0].transcript;
+        inputEl.value = inputEl.value ? inputEl.value + ' ' + text : text;
+        inputEl.focus();
+      };
+
+      rec.onerror = (event) => {
+        btn.classList.remove('listening');
+        if (event.error === 'not-allowed') {
+          alert('मायक्रोफोन परवानगी नाकारली आहे! ब्राउझर सेटिंग्जमध्ये Microphone "Allow" करा.');
+        } else {
+          alert('आवाज ओळखता आला नाही (' + event.error + '). पुन्हा प्रयत्न करा किंवा कीबोर्डचा 🎤 वापरा.');
+        }
+      };
+
+      rec.onend = () => { btn.classList.remove('listening'); };
+      rec.start();
+    } catch (err) {
+      btn.classList.remove('listening');
+      alert('व्हॉइस सुरू करता आले नाही. कृपया कीबोर्डवरील 🎤 बटन वापरा.');
+    }
+  }
+
+  function isOverdue(r) {
+    const { bal } = getAmounts(r);
+    if (r.archived || bal <= 0 || !r.date) return false;
+    const diffDays = (Date.now() - new Date(r.date).getTime()) / (1000 * 60 * 60 * 24);
+    return diffDays >= 30;
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    document.getElementById('modeCoaching').classList.toggle('active', mode === 'coaching');
+    document.getElementById('modeClinic').classList.toggle('active', mode === 'clinic');
+    resetForm();
+    applyTranslations();
+    renderRecords();
+  }
+
+  function changeLang() {
+    state.lang = document.getElementById('langSelect').value;
+    applyTranslations();
+    renderRecords();
+  }
+
+  function applyTranslations() {
+    const t = i18n[state.lang];
+    document.getElementById('bizNameDisplay').innerText = config.bizName;
+    document.getElementById('bizSubDisplay').innerText = config.bizSub;
+    document.getElementById('lockTitle').innerText = config.bizName;
+    const logoImg = document.getElementById('headerLogoImg');
+    if (config.logo) { logoImg.src = config.logo; logoImg.style.display = 'block'; }
+    else { logoImg.style.display = 'none'; }
+
+    document.getElementById('modeCoaching').innerText = t.coachingBtn;
+    document.getElementById('modeClinic').innerText = t.clinicBtn;
+    document.getElementById('lblTotal').innerText = t.totalLbl;
+    document.getElementById('lblCollected').innerText = t.collectedLbl;
+    document.getElementById('lblPending').innerText = t.pendingLbl;
+    const isEditing = !!document.getElementById('editId').value;
+    document.getElementById('formTitle').innerText = isEditing ? t.editTitle : (state.mode === 'coaching' ? t.formCoaching : t.formClinic);
+    document.getElementById('inName').placeholder = t.namePh;
+    document.getElementById('inPhone').placeholder = t.phonePh;
+    document.getElementById('inDetail').placeholder = state.mode === 'coaching' ? t.detailCoaching : t.detailClinic;
+    document.getElementById('inTotalAmount').placeholder = t.totalAmtPh;
+    document.getElementById('inPaidAmount').placeholder = t.paidAmtPh;
+    document.getElementById('inNote').placeholder = t.notePh;
+    document.getElementById('btnSave').innerText = isEditing ? t.btnUpdate : t.btnSave;
+    document.getElementById('listTitle').innerText = t.listTitle;
+    document.getElementById('searchInput').placeholder = t.searchPh;
+  }
+
+  function saveRecord() {
+    const editId = document.getElementById('editId').value;
+    const name = document.getElementById('inName').value.trim();
+    const phone = document.getElementById('inPhone').value.trim();
+    const detail = document.getElementById('inDetail').value.trim() || '-';
+    const totalAmount = Math.max(0, Number(document.getElementById('inTotalAmount').value) || 0);
+    const paidAmount = Math.min(totalAmount, Math.max(0, Number(document.getElementById('inPaidAmount').value) || 0));
+    const date = document.getElementById('inDate').value || new Date().toISOString().slice(0,10);
+    const payMode = document.getElementById('inPayMode').value;
+    const note = document.getElementById('inNote').value.trim();
+
+    if (!name || !phone) {
+      alert('कृपया नाव आणि मोबाईल नंबर टाका!');
+      return;
+    }
+
+    if (editId) {
+      const idx = records.findIndex(r => r.id == editId);
+      if (idx > -1) records[idx] = { ...records[idx], name, phone, detail, totalAmount, paidAmount, date, payMode, note };
+    } else {
+      records.unshift({
+        id: Date.now(),
+        type: state.mode,
+        name, phone, detail, totalAmount, paidAmount, date, payMode, note,
+        archived: false,
+        attendance: {}
+      });
+    }
+
+    saveAll();
+    resetForm();
+    renderRecords();
+  }
+
+  function editRecord(id) {
+    const r = records.find(x => x.id === id);
+    if (!r) return;
+    const { total, paid } = getAmounts(r);
+    document.getElementById('editId').value = r.id;
+    document.getElementById('inName').value = r.name;
+    document.getElementById('inPhone').value = r.phone;
+    document.getElementById('inDetail').value = r.detail;
+    document.getElementById('inTotalAmount').value = total;
+    document.getElementById('inPaidAmount').value = paid;
+    document.getElementById('inDate').value = r.date;
+    document.getElementById('inPayMode').value = r.payMode || 'UPI';
+    document.getElementById('inNote').value = r.note || '';
+    document.getElementById('btnCancelEdit').style.display = 'block';
+    applyTranslations();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    document.getElementById('editId').value = '';
+    document.getElementById('inName').value = '';
+    document.getElementById('inPhone').value = '';
+    document.getElementById('inDetail').value = '';
+    document.getElementById('inTotalAmount').value = '';
+    document.getElementById('inPaidAmount').value = '';
+    document.getElementById('inNote').value = '';
+    document.getElementById('inDate').valueAsDate = new Date();
+    document.getElementById('inPayMode').value = 'UPI';
+    document.getElementById('btnCancelEdit').style.display = 'none';
+    applyTranslations();
+  }
+
+  function markFullPaid(id) {
+    const r = records.find(x => x.id === id);
+    if (!r) return;
+    const { total } = getAmounts(r);
+    r.totalAmount = total;
+    r.paidAmount = total;
+    saveAll();
+    renderRecords();
+  }
+
+  function markAttendance(id, status) {
+    const r = records.find(x => x.id === id);
+    if (!r) return;
+    const todayStr = new Date().toISOString().slice(0, 10);
+    if (!r.attendance) r.attendance = {};
+    r.attendance[todayStr] = status;
+    saveAll();
+    renderRecords();
+  }
+
+  function toggleArchive(id) {
+    const r = records.find(x => x.id === id);
+    if (!r) return;
+    if (!r.archived && !confirm('ही नोंद अर्काइव्ह (Archive) मध्ये हलवायची का? (डेटा सुरक्षित राहील)')) return;
+    r.archived = !r.archived;
+    saveAll();
+    renderRecords();
+  }
+
+  function sendWhatsApp(id) {
+    const r = records.find(x => x.id === id);
+    if (!r) return;
+    const t = i18n[state.lang];
+    const { total, paid, bal } = getAmounts(r);
+    const msg = r.type === 'coaching'
+      ? t.waMsgCoaching(config.bizName, r.name, total, paid, bal)
+      : t.waMsgClinic(config.bizName, r.name, r.detail, bal);
+    const digits = r.phone.replace(/\D/g, '');
+    const waNum = digits.length === 10 ? '91' + digits : digits;
+    window.location.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function openBulkModal() {
+    const dues = records.filter(r => r.type === state.mode && !r.archived && getAmounts(r).bal > 0);
+    const container = document.getElementById('bulkList');
+    if (dues.length === 0) {
+      container.innerHTML = `<div class="empty-state">कोणाचीही बाकी रक्कम नाही! 🎉</div>`;
+    } else {
+      container.innerHTML = dues.map(r => {
+        const { bal } = getAmounts(r);
+        return `
+          <div class="bulk-item">
+            <div>
+              <strong>${r.name}</strong>
+              <div style="font-size:0.78rem; color:var(--muted);">📞 ${r.phone} | शिल्लक: <b style="color:var(--danger);">₹${bal.toLocaleString('en-IN')}</b></div>
+            </div>
+            <button class="btn-sm btn-wa" onclick="sendWhatsApp(${r.id})">💬 पाठवा</button>
+          </div>`;
+      }).join('');
+    }
+    document.getElementById('bulkModal').style.display = 'flex';
+  }
+
+  function openReceipt(id) {
+    const r = records.find(x => x.id === id);
+    if (!r) return;
+    const t = i18n[state.lang];
+    const { total, paid, bal, status } = getAmounts(r);
+    const statusText = status === 'paid' ? t.paidBadge : (status === 'partial' ? t.partialBadge : t.pendingBadge);
+    const logoHtml = config.logo ? `<img src="${config.logo}" class="receipt-logo" alt="Logo"><br>` : '';
+    let qrHtml = '';
+    if (config.upi && bal > 0) {
+      const upiLink = `upi://pay?pa=${encodeURIComponent(config.upi)}&pn=${encodeURIComponent(config.bizName)}&am=${bal}&cu=INR`;
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`;
+      qrHtml = `<div class="qr-wrap"><div style="font-size:0.78rem;font-weight:700;margin-bottom:6px;">📲 शिल्लक ₹${bal} भरण्यासाठी QR स्कॅन करा</div><img src="${qrUrl}" alt="UPI QR"><div style="font-size:0.72rem;color:#64748b;margin-top:4px;">UPI: ${config.upi}</div></div>`;
+    }
+    document.getElementById('receiptContent').innerHTML = `
+      <div style="text-align:center; border-bottom:1px solid #cbd5e1; padding-bottom:10px; margin-bottom:10px;">
+        ${logoHtml}
+        <h2 style="color:#1d4ed8;">${config.bizName}</h2>
+        <div style="font-size:0.8rem; color:#64748b;">${config.bizSub}</div>
+      </div>
+      <div class="receipt-row"><span>पावती क्र. (ID)</span><strong>#${String(r.id).slice(-6)}</strong></div>
+      <div class="receipt-row"><span>नाव (Name)</span><strong>${r.name}</strong></div>
+      <div class="receipt-row"><span>मोबाईल</span><strong>${r.phone}</strong></div>
+      <div class="receipt-row"><span>तपशील</span><strong>${r.detail}</strong></div>
+      <div class="receipt-row"><span>तारीख</span><strong>${r.date}</strong></div>
+      <div class="receipt-row"><span>पेमेंट मोड</span><strong>${r.payMode || 'UPI'}</strong></div>
+      <div class="receipt-row"><span>एकूण फी</span><strong>₹${total.toLocaleString('en-IN')}</strong></div>
+      <div class="receipt-row"><span>जमा रक्कम</span><strong style="color:#16a34a;">₹${paid.toLocaleString('en-IN')}</strong></div>
+      <div class="receipt-row"><span>शिल्लक रक्कम</span><strong style="color:#dc2626;">₹${bal.toLocaleString('en-IN')}</strong></div>
+      <div class="receipt-row"><span>स्थिती</span><strong>${statusText}</strong></div>
+      ${r.note ? `<div class="receipt-row"><span>नोट</span><strong>${r.note}</strong></div>` : ''}
+      ${qrHtml}
+      <div style="text-align:center; margin-top:12px; font-size:0.75rem; color:#64748b;">धन्यवाद! ही डिजिटल पावती आहे.</div>
+    `;
+    document.getElementById('receiptModal').style.display = 'flex';
+  }
+
+  function renderRecords() {
+    const t = i18n[state.lang];
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const stFilter = document.getElementById('filterStatus').value;
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const curMonth = todayStr.slice(0, 7);
+    const modeAll = records.filter(r => r.type === state.mode);
+    const modeActive = modeAll.filter(r => !r.archived);
+    const archivedCnt = modeAll.filter(r => r.archived).length;
+
+    let totalPaidAll = 0, totalBalAll = 0, mPaid = 0, mCash = 0, mUpi = 0, overdueCnt = 0;
+    modeActive.forEach(r => {
+      const { paid, bal } = getAmounts(r);
+      totalPaidAll += paid;
+      totalBalAll += bal;
+      if (isOverdue(r)) overdueCnt++;
+      if (r.date && r.date.startsWith(curMonth) && paid > 0) {
+        mPaid += paid;
+        if (r.payMode === 'Cash') mCash += paid;
+        else mUpi += paid;
+      }
+    });
+
+    document.getElementById('statTotal').innerText = modeActive.length;
+    document.getElementById('statPaid').innerText = '₹' + totalPaidAll.toLocaleString('en-IN');
+    document.getElementById('statPending').innerText = '₹' + totalBalAll.toLocaleString('en-IN');
+    document.getElementById('revMonthLabel').innerText = `चालू महिन्याचे उत्पन्न (${curMonth})`;
+    document.getElementById('revMonthTotal').innerText = `₹${mPaid.toLocaleString('en-IN')} जमा`;
+    document.getElementById('revCash').innerText = `💵 Cash: ₹${mCash.toLocaleString('en-IN')}`;
+    document.getElementById('revUpi').innerText = `📱 UPI/Card: ₹${mUpi.toLocaleString('en-IN')}`;
+    document.getElementById('revOverdueCount').innerText = `⚠️ Overdue: ${overdueCnt}`;
+    document.getElementById('revArchivedCount').innerText = `📦 Archive: ${archivedCnt}`;
+
+    const visible = modeAll.filter(r => {
+      const { status } = getAmounts(r);
+      let matchFilter = true;
+      if (stFilter === 'archived') matchFilter = !!r.archived;
+      else {
+        if (r.archived) return false;
+        if (stFilter === 'today') matchFilter = r.date === todayStr;
+        else if (stFilter === 'overdue') matchFilter = isOverdue(r);
+        else if (stFilter === 'paid' || stFilter === 'partial' || stFilter === 'pending') matchFilter = status === stFilter;
+      }
+      const matchSearch = r.name.toLowerCase().includes(q) || r.phone.includes(q) || (r.note && r.note.toLowerCase().includes(q));
+      return matchFilter && matchSearch;
+    });
+
+    const el = document.getElementById('recordsList');
+    if (visible.length === 0) {
+      el.innerHTML = `<div class="empty-state">${t.empty}</div>`;
+      return;
+    }
+
+    el.innerHTML = visible.map(r => {
+      const ov = isOverdue(r);
+      const { total, paid, bal, status } = getAmounts(r);
+      const badgeClass = status === 'paid' ? 'badge-paid' : (status === 'partial' ? 'badge-partial' : 'badge-pending');
+      const badgeText = status === 'paid' ? t.paidBadge : (status === 'partial' ? t.partialBadge : t.pendingBadge);
+      const todayAtt = (r.attendance && r.attendance[todayStr]) ? r.attendance[todayStr] : null;
+      const attBadge = todayAtt ? `<span class="badge ${todayAtt === 'P' ? 'badge-att-p' : 'badge-att-a'}">आज: ${todayAtt === 'P' ? 'हजर (P)' : 'गैरहजर (A)'}</span>` : '';
+
+      return `
+      <div class="record-item ${ov ? 'is-overdue' : ''} ${r.archived ? 'is-archived' : ''}">
+        <div class="rec-info">
+          <div class="rec-name">${r.name} — एकूण ₹${total.toLocaleString('en-IN')}</div>
+          <div class="rec-meta">
+            जमा: <b style="color:var(--success);">₹${paid.toLocaleString('en-IN')}</b> |
+            शिल्लक: <b style="color:var(--danger);">₹${bal.toLocaleString('en-IN')}</b><br>
+            📞 ${r.phone} | 📌 ${r.detail} | 📅 ${r.date}${r.note ? `<br>📝 ${r.note}` : ''}
+          </div>
+          <span class="badge ${badgeClass}">${badgeText}</span>
+          <span class="badge badge-mode">${r.payMode || 'UPI'}</span>
+          ${ov ? `<span class="badge badge-overdue">⚠️ OVERDUE</span>` : ''}
+          ${attBadge}
+          ${r.archived ? `<span class="badge badge-archived">📦 ARCHIVED</span>` : ''}
+        </div>
+        <div class="rec-actions">
+          ${r.archived ? `
+            <button class="btn-sm btn-restore" onclick="toggleArchive(${r.id})">${t.restoreBtn}</button>
+          ` : `
+            ${r.type === 'coaching' ? `
+              <button class="btn-sm btn-att-p" onclick="markAttendance(${r.id}, 'P')" title="हजर">P</button>
+              <button class="btn-sm btn-att-a" onclick="markAttendance(${r.id}, 'A')" title="गैरहजर">A</button>
+            ` : ''}
+            <button class="btn-sm btn-wa" onclick="sendWhatsApp(${r.id})">💬 ${t.wa}</button>
+            ${bal > 0 ? `<button class="btn-sm btn-toggle" onclick="markFullPaid(${r.id})">${t.markFullPaid}</button>` : ''}
+            <button class="btn-sm btn-print" onclick="openReceipt(${r.id})">🧾</button>
+            <button class="btn-sm btn-edit" onclick="editRecord(${r.id})">✏️</button>
+            <button class="btn-sm btn-archive" onclick="toggleArchive(${r.id})" title="Archive">${t.archiveBtn}</button>
+          `}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function handleLogoUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => { config.logo = e.target.result; };
+    reader.readAsDataURL(file);
+  }
+  function removeLogo() {
+    config.logo = '';
+    document.getElementById('setLogoFile').value = '';
+  }
+
+  function openSettings() {
+    document.getElementById('setBizName').value = config.bizName;
+    document.getElementById('setBizSub').value = config.bizSub;
+    document.getElementById('setUpi').value = config.upi || '';
+    document.getElementById('setPin').value = config.pin;
+    document.getElementById('settingsModal').style.display = 'flex';
+  }
+  function saveSettings() {
+    config.bizName = document.getElementById('setBizName').value.trim() || 'SmartDesk Pro';
+    config.bizSub = document.getElementById('setBizSub').value.trim() || '';
+    config.upi = document.getElementById('setUpi').value.trim();
+    config.pin = document.getElementById('setPin').value.trim() || '1234';
+    saveAll();
+    applyTranslations();
+    closeModal('settingsModal');
+  }
+  function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+  function exportCSV() {
+    const modeData = records.filter(r => r.type === state.mode);
+    if (!modeData.length) return alert('एक्सपोर्ट करण्यासाठी डेटा नाही.');
+    let csv = 'Name,Phone,Detail,TotalAmount,PaidAmount,Balance,PayMode,Status,Date,Note,Archived\n';
+    modeData.forEach(r => {
+      const { total, paid, bal, status } = getAmounts(r);
+      csv += `"${r.name}","${r.phone}","${r.detail}",${total},${paid},${bal},"${r.payMode || 'UPI'}",${status},${r.date},"${r.note || ''}",${r.archived ? 'Yes' : 'No'}\n`;
+    });
+    downloadFile(csv, `SmartDesk_${state.mode}.csv`, 'text/csv');
+  }
+
+  function backupJSON() {
+    downloadFile(JSON.stringify({ config, records }, null, 2), 'SmartDesk_Backup.json', 'application/json');
+  }
+
+  function restoreJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (Array.isArray(data.records)) {
+          records = data.records;
+          if (data.config) config = data.config;
+          saveAll();
+          applyTranslations();
+          renderRecords();
+          alert('बॅकअप यशस्वीरित्या रिस्टोअर झाला!');
+        }
+      } catch { alert('चुकीची बॅकअप फाईल!'); }
+    };
+    reader.readAsText(file);
+  }
+
+  function downloadFile(content, filename, type) {
+    const blob = new Blob([content], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+  }
+
+  applyTranslations();
+  renderRecords();
+</script>
+</body>
+</html>
