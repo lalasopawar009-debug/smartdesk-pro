@@ -1,943 +1,1848 @@
 <!DOCTYPE html>
 <html lang="mr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="SmartDesk Pro">
-  <meta name="theme-color" content="#1d4ed8">
-  <title>SmartDesk Pro v6.1 - Coaching & Clinic Manager</title>
-  <style>
-    :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e40af;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --warning: #d97706;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --item-bg: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --input-bg: #ffffff;
-    }
-    body.dark-mode {
-      --bg: #0b1120;
-      --card: #1e293b;
-      --item-bg: #0f172a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
-      --input-bg: #0f172a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 50px; transition: background 0.2s, color 0.2s; }
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7+t5QVKdVxTldZY1T3v9Cyd5xNTL14wC3iFF1i6ABJ8=' 'sha256-1BBIVnJdUVXAzN3yCoM5IiXCoo7Yy1rQzhZ9FLmcNcw=' 'sha256-pDkjLKMamZ8Knd+a3rgQ08UXaz0AWR9o4X/W9WUh+1Y=' 'sha256-pCwlqoOwp1c1iCgkYNhUVnxL1MqJueVG7u+Dusui9T0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123c49"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="Private offline coaching, tuition and clinic workspace"><title>SmartDesk Pro 8.1.1</title><style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#172b30;--muted:#64777a;--line:#dce7e4;--brand:#123c49;--accent:#07816d;--soft:#e4f3ee;--danger:#b53643;--warn:#9d650a;--shadow:0 12px 32px #173c4010;color-scheme:light}body.dark{--bg:#101e23;--card:#1a2d33;--ink:#e5f4f1;--muted:#a3b7b9;--line:#34474c;--brand:#0e3038;--accent:#55d7b9;--soft:#233e3c;--danger:#ff8992;--warn:#ffcd7b;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-weight:650}button:hover{filter:brightness(.97)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #44bfa2;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}button.primary,.primary{background:#087a68;color:#fff;border:0;padding:12px 17px}.danger{color:var(--danger)}.text-btn{background:transparent;border:0;color:var(--accent);padding-left:0}.muted{color:var(--muted)}.small{font-size:12px}h1,h2,h3,p{margin:0 0 9px}h1{font-size:32px;line-height:1.2;letter-spacing:-.7px}h2{font-size:20px}h3{font-size:16px}label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}input,select,textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:11px 12px}textarea{resize:vertical;min-height:90px}select{cursor:pointer}a{color:var(--accent)}[hidden]{display:none!important}header{height:72px;padding:0 24px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:3}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border-radius:12px;background:#b7efcf;color:#123c49;display:grid;place-items:center;font-size:24px;font-weight:900;overflow:hidden;flex-shrink:0}.brandmark img{width:100%;height:100%;object-fit:contain;background:#fff}.brand strong{display:block;font-size:17px}.brand span{display:block;color:#d3e9e7;font-size:12px}.top-actions{display:flex;gap:8px;align-items:center}.top-actions select,.top-actions button{background:#ffffff14;border-color:#ffffff35;color:white;width:auto}.top-actions option{color:#172b30;background:white}.layout{display:grid;grid-template-columns:242px 1fr;min-height:calc(100vh - 72px)}aside{position:sticky;top:72px;height:calc(100vh - 72px);padding:22px 14px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}.switch{display:grid;gap:6px;grid-template-columns:1fr 1fr;background:var(--bg);padding:5px;border-radius:12px;margin-bottom:20px}.switch button{font-size:12px;white-space:normal;padding:10px 4px;border:0;background:transparent}.switch button.active{background:var(--card);box-shadow:0 2px 7px #00000012;color:var(--accent)}nav{display:grid;gap:5px}nav button{text-align:left;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;gap:10px;padding:12px;font-size:14px}nav button.active{background:var(--soft);color:var(--accent);font-weight:800}nav .nav-icon{font-size:17px;width:23px;text-align:center}.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 8px;color:var(--muted);font-size:12px}.side-foot small{display:block;margin-top:3px}.dot{display:inline-block;background:#27bd8f;width:8px;height:8px;border-radius:50%}main{max-width:1320px;width:100%;padding:30px;margin:0 auto;min-width:0}.page-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;gap:12px;flex-wrap:wrap}.page-head p{margin:4px 0 0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--card);min-width:0;box-shadow:var(--shadow)}.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{font-size:25px;display:block;margin-top:6px;overflow-wrap:anywhere;letter-spacing:-.5px}.stat .accent{color:var(--accent)}.stat .danger{color:var(--danger)}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:16px;min-width:0;box-shadow:var(--shadow)}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.panel-title h2{margin:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}.toolbar,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar{margin-bottom:14px}.toolbar input{flex:1;min-width:150px}.toolbar select{width:auto;max-width:100%}.actions button{font-size:12px;padding:8px 10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0}.item:last-child{border-bottom:0}.item-title{font-weight:800;overflow-wrap:anywhere}.item-meta{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.badge{display:inline-block;border-radius:99px;padding:4px 9px;background:var(--soft);color:var(--accent);font-size:11px;font-weight:750;margin:4px 4px 0 0}.badge.red{color:var(--danger);background:#fbe4e4}.badge.gray{color:var(--muted);background:var(--bg)}.badge.warn{color:#965700;background:#fff1cb}.empty{padding:28px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.money-hero{background:#153e47;color:#fff;padding:22px;border-radius:15px;margin-bottom:16px}.money-hero p{color:#d3e7e4}.money-hero strong{font-size:32px;color:#a6f2cc;display:block}.bar{height:9px;border-radius:10px;background:#ffffff2b;overflow:hidden;margin:12px 0}.bar i{background:#95e8bf;height:100%;display:block}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.mini-grid span{font-size:11px;color:#d3e7e4}.mini-grid b{display:block;font-size:16px}.alert{padding:12px 14px;background:var(--soft);border-radius:10px;margin-bottom:10px;color:var(--accent)}.notice{padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px;margin-bottom:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:700}dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(650px,calc(100vw - 20px));max-height:90vh;overflow:auto;border-radius:17px;padding:22px;box-shadow:0 20px 80px #0003}dialog::backdrop{background:#102d35aa}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{margin:0}.modal-head button{font-size:20px;padding:2px 11px}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.receipt{background:white;color:#162a2f;border:1px solid #c0d0cb;border-radius:10px;padding:20px;margin:8px 0}.receipt h2,.receipt h3{text-align:center}.receipt .line{display:flex;justify-content:space-between;border-bottom:1px solid #dce7e4;padding:7px 0;gap:10px;overflow-wrap:anywhere}.receipt img{max-width:60px;max-height:60px;display:block;margin:0 auto 8px}.receipt pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}.receipt canvas{display:block;margin:10px auto;max-width:100%;image-rendering:pixelated}.certificate{text-align:center;border:6px double #a77b35;padding:30px}.gate{position:fixed;inset:0;background:linear-gradient(135deg,#113c49,#0a6f62);display:grid;place-items:center;padding:16px;z-index:10;overflow:auto}.gate-card{background:var(--card);color:var(--ink);width:min(440px,100%);border-radius:20px;padding:28px;box-shadow:0 28px 80px #0003}.gate-card .brandmark{margin-bottom:14px}.gate-card h1{font-size:28px}.gate-card label{margin-top:13px}.gate-card .primary{width:100%;margin-top:16px}.gate-card #gateError{color:var(--danger);font-size:13px}.gate-card .small{margin-top:13px}#toast{display:none;position:fixed;bottom:18px;right:18px;max-width:min(420px,90vw);background:#153e47;color:white;padding:13px 18px;border-radius:10px;box-shadow:var(--shadow);z-index:20}#toast.show{display:block}#printArea{display:none}.result-good{background:#dff7e7;color:#174329}.result-mid{background:#fff1cd;color:#674300}.result-low{background:#fbe0df;color:#792e32}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:sticky;top:72px;height:auto;padding:9px 12px;z-index:2;border-bottom:1px solid var(--line);border-right:0;gap:6px;overflow:visible}.switch{margin:0;grid-template-columns:1fr 1fr}.switch button{font-size:13px;padding:8px}nav{display:flex;overflow-x:auto;gap:3px}nav button{white-space:nowrap;flex-shrink:0;padding:9px;font-size:12px;gap:4px}.side-foot{display:none}main{padding:18px 12px}.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{padding:0 12px}.brand strong{font-size:15px}.brand span{font-size:11px}.top-actions{gap:4px}.top-actions button,.top-actions select{padding:8px 6px;font-size:12px}.brandmark{width:35px;height:35px}}
+@media(max-width:410px){.fields{grid-template-columns:1fr}.stat{padding:13px}.stat strong{font-size:22px}.panel{padding:14px}h1{font-size:26px}.brand{gap:6px}.top-actions select{max-width:83px}.mini-grid{grid-template-columns:1fr 1fr}.modal-actions button{flex:1}}
+@media print{body{background:white;color:black}body>*{display:none!important}#printArea{display:block!important}#printArea .receipt{border:none;max-width:100%;padding:0}#printArea table{color:#111}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Education services: compact, distinct cards with text labels and primary actions. */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.edu-tile{display:flex;align-items:center;text-align:left;gap:11px;padding:14px 10px;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:72px;font-weight:650}.edu-icon{background:var(--soft);color:var(--accent);display:grid;place-items:center;flex:0 0 35px;height:35px;border-radius:10px;font-size:20px}.edu-tile b{font-size:13px;line-height:1.35;display:block}.edu-tile small{display:block;color:var(--muted);font-size:11px}.edu-arrow{margin-left:auto;color:var(--muted);font-size:23px}.edu-profile{display:flex;align-items:center;gap:14px;margin:10px 0 20px}.edu-avatar{width:54px;height:54px;display:grid;place-items:center;font-size:24px;font-weight:850;background:var(--soft);color:var(--accent);border-radius:15px}.edu-progress{height:8px;max-width:350px;width:100%;background:var(--line);border-radius:99px;margin:8px 0;overflow:hidden}.edu-progress i{display:block;height:100%;background:#159e86;border-radius:99px}.edu-photo{display:block;width:min(100%,420px);height:auto;max-height:280px;object-fit:contain;background:var(--bg);border-radius:12px;margin:12px 0 0}.edu-entry{border-bottom:1px solid var(--line)}.edu-entry:last-child{border-bottom:0}.edu-entry .item{border:0}.edu-check{display:flex;align-items:flex-start;gap:9px;background:var(--soft);padding:12px;border-radius:10px;margin:12px 0}.edu-check input{width:18px;height:18px;flex-shrink:0}.edu-syllabus{background:var(--bg);border-radius:12px;padding:5px 14px;margin:12px 0}.page-head>button+button{margin-left:4px}@media(max-width:420px){.edu-grid{grid-template-columns:1fr 1fr}.edu-tile{gap:7px;padding:11px 8px}.edu-icon{flex-basis:29px;height:29px;font-size:17px}.edu-tile b{font-size:12px}.edu-arrow{display:none}}
 
-    /* Login Overlay */
-    #lockScreen {
-      position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 16px;
-    }
-    .lock-box {
-      background: white; color: #0f172a; padding: 28px 22px; border-radius: 18px; width: 100%; max-width: 340px;
-      text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-    }
-    .lock-box h2 { font-size: 1.4rem; color: var(--primary); margin-bottom: 6px; }
-    .lock-box p { font-size: 0.85rem; color: #64748b; margin-bottom: 18px; }
-    .pin-input {
-      width: 100%; text-align: center; font-size: 1.5rem; letter-spacing: 8px; padding: 10px;
-      border: 2px solid #cbd5e1; border-radius: 10px; margin-bottom: 14px; outline: none; background: #fff; color: #0f172a;
-    }
-    .pin-input:focus { border-color: var(--primary); }
-
-    /* Header */
-    header {
-      background: var(--primary); color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
-    }
-    .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 960px; margin: 0 auto; gap: 10px; flex-wrap: wrap; }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .header-logo { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; background: white; display: none; border: 1px solid rgba(255,255,255,0.4); }
-    .brand { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
-    .brand small { display: block; font-size: 0.72rem; font-weight: 400; opacity: 0.88; }
-    .top-actions { display: flex; gap: 6px; align-items: center; }
-    select.top-select, .icon-btn {
-      background: rgba(255,255,255,0.18); color: white; border: 1px solid rgba(255,255,255,0.3);
-      padding: 6px 10px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; outline: none;
-    }
-    select.top-select option { color: #000; }
-
-    .container { max-width: 960px; margin: 14px auto; padding: 0 12px; }
-
-    /* Mode Switch */
-    .mode-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px;
-      background: var(--border); padding: 4px; border-radius: 12px;
-    }
-    .mode-btn {
-      padding: 10px; border: none; background: transparent; border-radius: 9px;
-      font-weight: 700; cursor: pointer; color: var(--muted); font-size: 0.9rem;
-    }
-    .mode-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
-
-    /* Stats */
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .stat-card {
-      background: var(--card); padding: 14px 10px; border-radius: 12px; border: 1px solid var(--border);
-      text-align: center;
-    }
-    .stat-lbl { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
-    .text-green { color: var(--success); }
-    .text-red { color: var(--danger); }
-    .text-blue { color: var(--primary); }
-    body.dark-mode .text-blue { color: #60a5fa; }
-
-    /* Monthly Revenue Card */
-    .rev-card {
-      background: linear-gradient(135deg, #0f172a, #1e293b); color: white; border-radius: 14px;
-      padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; border: 1px solid rgba(255,255,255,0.08);
-    }
-    .rev-title { font-size: 0.8rem; opacity: 0.82; margin-bottom: 2px; }
-    .rev-main { font-size: 1.25rem; font-weight: 800; color: #4ade80; }
-    .rev-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .rev-pill { background: rgba(255,255,255,0.12); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
-
-    /* Cards */
-    .card {
-      background: var(--card); border-radius: 14px; padding: 16px; border: 1px solid var(--border);
-      margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .stat-val { font-size: 1.05rem; } }
-    
-    .input-voice-wrap { position: relative; display: flex; align-items: center; }
-    .input-voice-wrap input { padding-right: 40px; }
-    .mic-btn {
-      position: absolute; right: 6px; background: var(--border); color: var(--text); border: none; border-radius: 6px;
-      width: 30px; height: 30px; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
-    }
-    .mic-btn.listening { background: #dc2626; color: white; animation: pulse 1s infinite; }
-    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
-
-    input, select.form-input {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 0.92rem; outline: none; background: var(--input-bg); color: var(--text);
-    }
-    input:focus, select.form-input:focus { border-color: var(--primary); }
-
-    .btn-primary {
-      width: 100%; background: var(--primary); color: white; border: none; padding: 12px;
-      border-radius: 8px; font-size: 0.98rem; font-weight: 700; margin-top: 12px; cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary {
-      background: var(--item-bg); color: var(--text); border: 1px solid var(--border); padding: 7px 11px;
-      border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-    }
-    .btn-bulk {
-      background: #16a34a; color: white; border: none; padding: 7px 12px;
-      border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-    }
-
-    /* Filter row */
-    .filter-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .filter-row input { flex: 1; min-width: 160px; }
-    .filter-row select { width: auto; min-width: 155px; }
-
-    /* List items */
-    .record-item {
-      background: var(--item-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-      margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 10px;
-    }
-    .record-item.is-overdue { border-left: 4px solid var(--danger); }
-    .record-item.is-archived { border-left: 4px solid #64748b; opacity: 0.92; }
-    .rec-info { flex: 1; min-width: 220px; }
-    .rec-name { font-weight: 700; font-size: 0.98rem; }
-    .rec-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; line-height: 1.5; }
-    .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 0.72rem;
-      font-weight: 700; margin-top: 5px; margin-right: 4px;
-    }
-    .badge-paid { background: #dcfce7; color: #166534; }
-    .badge-partial { background: #fef3c7; color: #92400e; }
-    .badge-pending { background: #fee2e2; color: #991b1b; }
-    .badge-mode { background: #e0f2fe; color: #0369a1; }
-    .badge-overdue { background: #991b1b; color: #fff; }
-    .badge-archived { background: #475569; color: #fff; }
-    .badge-att-p { background: #16a34a; color: #fff; }
-    .badge-att-a { background: #dc2626; color: #fff; }
-
-    .rec-actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-    .btn-sm {
-      border: none; padding: 7px 9px; border-radius: 7px; font-size: 0.78rem;
-      font-weight: 600; cursor: pointer; color: white;
-    }
-    .btn-wa { background: #16a34a; }
-    .btn-toggle { background: #2563eb; }
-    .btn-print { background: #475569; }
-    .btn-edit { background: var(--warning); }
-    .btn-archive { background: #64748b; }
-    .btn-restore { background: #0d9488; }
-    .btn-delete { background: #dc2626; }
-    .btn-att-p { background: #15803d; min-width: 30px; }
-    .btn-att-a { background: #b91c1c; min-width: 30px; }
-
-    .empty-state { text-align: center; padding: 28px; color: var(--muted); font-size: 0.9rem; }
-
-    /* Modal */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 500;
-      display: none; justify-content: center; align-items: center; padding: 16px;
-    }
-    .modal-box {
-      background: var(--card); color: var(--text); width: 100%; max-width: 460px; border-radius: 14px; padding: 20px;
-      max-height: 92vh; overflow-y: auto; border: 1px solid var(--border);
-    }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .receipt-box { border: 2px dashed #94a3b8; padding: 16px; border-radius: 10px; background: #fff; color: #0f172a; }
-    .receipt-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; }
-    .receipt-logo { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; margin-bottom: 6px; border: 1px solid #e2e8f0; }
-    .qr-wrap { text-align: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
-    .qr-wrap img { width: 140px; height: 140px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px; }
-
-    .bulk-item {
-      display: flex; justify-content: space-between; align-items: center; padding: 10px;
-      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--item-bg); gap: 8px;
-    }
-
-    @media print {
-      body * { visibility: hidden; }
-      #receiptPrintArea, #receiptPrintArea * { visibility: visible; }
-      #receiptPrintArea { position: fixed; inset: 0; padding: 24px; background: white; }
-    }
-  </style>
-</head>
+</style></head>
 <body>
-
-<!-- PIN Lock Screen -->
-<div id="lockScreen">
-  <div class="lock-box">
-    <h2 id="lockTitle">SmartDesk Pro</h2>
-    <p id="lockSub">लॉगिन करण्यासाठी PIN टाका (डिफॉल्ट: 1234)</p>
-    <input type="password" id="pinField" class="pin-input" maxlength="6" placeholder="••••">
-    <button class="btn-primary" onclick="unlockApp()">अनलॉक करा</button>
-    <div id="lockErr" style="color:#dc2626; font-size:0.82rem; margin-top:8px;"></div>
-  </div>
+<section id="gate" class="gate"><div class="gate-card"><div class="brandmark">S</div><h1>SmartDesk Pro</h1><p class="muted">Version 8.1.1 · Private local workspace</p><h2 id="gateTitle">Create your vault</h2><p id="gateHelp">Create a strong passphrase. Your data stays in this browser.</p><form id="unlockForm"><label for="password" id="passLabel">Passphrase</label><input id="password" type="password" autocomplete="current-password" required minlength="10"><div id="confirmWrap"><label for="confirmPassword">Confirm passphrase</label><input id="confirmPassword" type="password" autocomplete="new-password"></div><button class="primary" id="unlockButton">Create vault</button></form><button class="text-btn" id="recoverButton">Open encrypted backup on this device</button><input type="file" id="recoverFile" accept=".json" hidden><p id="gateError" role="alert"></p><p class="small muted">No default PIN. No online account. Keep a secure backup; lost passwords cannot be recovered.</p></div></section>
+<div id="shell" hidden>
+<header><div class="brand"><div id="brandLogo" class="brandmark">S</div><div><strong id="brandName">SmartDesk Pro</strong><span id="brandSub">Workspace · v8.1.1</span></div></div><div class="top-actions"><select id="language" aria-label="Language"><option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option></select><button id="theme" title="Theme" aria-label="Theme">◐</button><button id="lock" title="Lock" aria-label="Lock">🔒</button></div></header>
+<div class="layout"><aside><div class="switch"><button id="coaching" data-mode="coaching">🎓 Class / Tuition</button><button id="clinic" data-mode="clinic">✚ Clinic</button></div><nav id="nav" aria-label="Workspace navigation"></nav><div class="side-foot"><span class="dot"></span> <span id="localStatus">Local vault</span><small>SmartDesk Pro 8.1.1</small></div></aside><main id="main"></main></div>
 </div>
-
-<!-- Header -->
-<header>
-  <div class="header-top">
-    <div class="brand-wrap">
-      <img id="headerLogoImg" class="header-logo" alt="Logo">
-      <div class="brand">
-        <span id="bizNameDisplay">SmartDesk Pro</span>
-        <small id="bizSubDisplay">कोचिंग क्लास आणि क्लिनिक मॅनेजर v6.1</small>
-      </div>
-    </div>
-    <div class="top-actions">
-      <select class="top-select" id="langSelect" onchange="changeLang()">
-        <option value="mr">मराठी</option>
-        <option value="hi">हिंदी</option>
-        <option value="en">English</option>
-      </select>
-      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Dark Mode">🌙</button>
-      <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
-      <button class="icon-btn" onclick="lockApp()" title="Lock">🔒</button>
-    </div>
-  </div>
-</header>
-
-<div class="container">
-  <!-- Mode Switch -->
-  <div class="mode-bar">
-    <button class="mode-btn active" id="modeCoaching" onclick="setMode('coaching')">🎓 कोचिंग क्लास</button>
-    <button class="mode-btn" id="modeClinic" onclick="setMode('clinic')">🏥 क्लिनिक / डॉक्टर</button>
-  </div>
-
-  <!-- Stats -->
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-lbl" id="lblTotal">सक्रिय नोंदी</div>
-      <div class="stat-val text-blue" id="statTotal">0</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-lbl" id="lblCollected">जमा रक्कम</div>
-      <div class="stat-val text-green" id="statPaid">₹0</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-lbl" id="lblPending">शिल्लक रक्कम</div>
-      <div class="stat-val text-red" id="statPending">₹0</div>
-    </div>
-  </div>
-
-  <!-- Monthly Revenue Summary -->
-  <div class="rev-card">
-    <div>
-      <div class="rev-title" id="revMonthLabel">या महिन्याचे उत्पन्न</div>
-      <div class="rev-main" id="revMonthTotal">₹0 जमा</div>
-    </div>
-    <div class="rev-pills">
-      <div class="rev-pill" id="revCash">💵 Cash: ₹0</div>
-      <div class="rev-pill" id="revUpi">📱 UPI/Card: ₹0</div>
-      <div class="rev-pill" id="revOverdueCount" style="background:rgba(220,38,38,0.35);">⚠️ Overdue: 0</div>
-      <div class="rev-pill" id="revArchivedCount" style="background:rgba(100,116,139,0.4);">📦 Archive: 0</div>
-    </div>
-  </div>
-
-  <!-- Add / Edit Form -->
-  <div class="card">
-    <div class="card-title">
-      <span id="formTitle">नवीन विद्यार्थी जोडा</span>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn-bulk" onclick="openBulkModal()">📲 बल्क रिमाइंडर</button>
-        <button class="btn-secondary" onclick="exportCSV()">📥 CSV</button>
-        <button class="btn-secondary" onclick="backupJSON()">💾 Backup</button>
-        <button class="btn-secondary" onclick="document.getElementById('restoreFile').click()">♻️ Restore</button>
-        <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="restoreJSON(event)">
-      </div>
-    </div>
-    <input type="hidden" id="editId">
-    <div class="form-grid">
-      <div class="input-voice-wrap">
-        <input type="text" id="inName" placeholder="पूर्ण नाव">
-        <button type="button" class="mic-btn" onclick="startVoice('inName', this)" title="बोलून लिहा">🎤</button>
-      </div>
-      <input type="tel" id="inPhone" placeholder="मोबाईल नंबर (10 अंकी)">
-      <input type="text" id="inDetail" placeholder="बॅच / इयत्ता">
-      <input type="date" id="inDate">
-      <input type="number" id="inTotalAmount" placeholder="एकूण फी / रक्कम (₹)">
-      <input type="number" id="inPaidAmount" placeholder="जमा केलेली रक्कम (₹) - हप्ता">
-      <select class="form-input" id="inPayMode">
-        <option value="UPI">UPI / Online</option>
-        <option value="Cash">कॅश (Cash)</option>
-        <option value="Card">कार्ड / इतर</option>
-      </select>
-      <div class="input-voice-wrap">
-        <input type="text" id="inNote" placeholder="नोट / फॉलो-अप (ऐच्छिक)">
-        <button type="button" class="mic-btn" onclick="startVoice('inNote', this)" title="बोलून लिहा">🎤</button>
-      </div>
-    </div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn-primary" onclick="saveRecord()" id="btnSave">+ नोंद सेव्ह करा</button>
-      <button class="btn-secondary" style="margin-top:12px; display:none;" id="btnCancelEdit" onclick="resetForm()">रद्द करा</button>
-    </div>
-  </div>
-
-  <!-- Records List -->
-  <div class="card">
-    <div class="card-title" id="listTitle">नोंदींची यादी (Zero-Delete Archive सुरक्षित)</div>
-    <div class="filter-row">
-      <input type="text" id="searchInput" oninput="renderRecords()" placeholder="नाव किंवा मोबाईलने शोधा...">
-      <select class="form-input" id="filterStatus" onchange="renderRecords()">
-        <option value="all">सर्व सक्रिय (Active)</option>
-        <option value="today">आजच्या (Today)</option>
-        <option value="overdue">⚠️ Overdue (30+ दिवस)</option>
-        <option value="paid">पूर्ण जमा (Paid)</option>
-        <option value="partial">अर्धवट जमा (Partial)</option>
-        <option value="pending">बाकी (Pending)</option>
-        <option value="archived">📦 Archive (अर्काइव्ह)</option>
-      </select>
-    </div>
-    <div id="recordsList"></div>
-  </div>
-</div>
-
-<!-- Settings Modal -->
-<div class="modal-bg" id="settingsModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>⚙️ सेटिंग्ज, लोगो आणि UPI</h3>
-      <button class="btn-secondary" onclick="closeModal('settingsModal')">✕</button>
-    </div>
-    <div style="display:flex; flex-direction:column; gap:10px;">
-      <label style="font-size:0.8rem; font-weight:600;">व्यवसायाचा लोगो (Logo Upload)</label>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <input type="file" id="setLogoFile" accept="image/*" onchange="handleLogoUpload(event)" style="font-size:0.8rem;">
-        <button class="btn-secondary" onclick="removeLogo()" type="button">काढा</button>
-      </div>
-      <label style="font-size:0.8rem; font-weight:600;">व्यवसायाचे नाव (Business Name)</label>
-      <input type="text" id="setBizName" placeholder="उदा. समर्थ कोचिंग क्लासेस">
-      <label style="font-size:0.8rem; font-weight:600;">पत्ता / मोबाईल नंबर</label>
-      <input type="text" id="setBizSub" placeholder="उदा. पुणे | मो. 9876543210">
-      <label style="font-size:0.8rem; font-weight:600;">तुमचा UPI ID (QR कोडसाठी)</label>
-      <input type="text" id="setUpi" placeholder="उदा. name@upi किंवा 9876543210@ybl">
-      <label style="font-size:0.8rem; font-weight:600;">लॉगिन PIN</label>
-      <input type="text" id="setPin" maxlength="6" placeholder="डिफॉल्ट: 1234">
-      <button class="btn-primary" onclick="saveSettings()">सेटिंग्ज सेव्ह करा</button>
-    </div>
-  </div>
-</div>
-
-<!-- Receipt Modal -->
-<div class="modal-bg" id="receiptModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>🧾 पेमेंट पावती (Receipt)</h3>
-      <button class="btn-secondary" onclick="closeModal('receiptModal')">✕</button>
-    </div>
-    <div id="receiptPrintArea">
-      <div class="receipt-box" id="receiptContent"></div>
-    </div>
-    <button class="btn-primary" onclick="window.print()">🖨️ प्रिंट / PDF सेव्ह करा</button>
-  </div>
-</div>
-
-<!-- Bulk Reminder Modal -->
-<div class="modal-bg" id="bulkModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>📲 बल्क व्हॉट्सॲप रिमाइंडर यादी</h3>
-      <button class="btn-secondary" onclick="closeModal('bulkModal')">✕</button>
-    </div>
-    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
-      खालील सर्व बाकी/अर्धवट पेमेंट असलेल्यांना एका क्लिकवर मेसेज पाठवा:
-    </p>
-    <div id="bulkList"></div>
-  </div>
-</div>
-
+<dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="printArea"></section>
 <script>
-  const i18n = {
-    mr: {
-      coachingBtn: "🎓 कोचिंग क्लास", clinicBtn: "🏥 क्लिनिक / डॉक्टर",
-      totalLbl: "सक्रिय नोंदी", collectedLbl: "जमा रक्कम", pendingLbl: "शिल्लक रक्कम",
-      formCoaching: "नवीन विद्यार्थी जोडा", formClinic: "नवीन पेशंट / अपॉइंटमेंट",
-      editTitle: "नोंद अपडेट करा", namePh: "पूर्ण नाव", phonePh: "मोबाईल नंबर (10 अंकी)",
-      detailCoaching: "बॅच / इयत्ता (उदा. 10th Maths)", detailClinic: "वेळ / तक्रार (उदा. 10:30 AM - तपासणी)",
-      totalAmtPh: "एकूण फी / रक्कम (₹)", paidAmtPh: "जमा रक्कम / हप्ता (₹)",
-      notePh: "नोट / फॉलो-अप (ऐच्छिक)",
-      btnSave: "+ नोंद सेव्ह करा", btnUpdate: "✓ बदल सेव्ह करा",
-      listTitle: "नोंदींची यादी (Zero-Delete Archive सुरक्षित)", searchPh: "नाव किंवा मोबाईलने शोधा...",
-      empty: "कोणतीही नोंद आढळली नाही.",
-      paidBadge: "पूर्ण जमा", partialBadge: "अर्धवट जमा", pendingBadge: "बाकी आहे",
-      wa: "व्हॉट्सॲप", markFullPaid: "पूर्ण जमा",
-      archiveBtn: "📦", restoreBtn: "↩️ Restore", deleteBtn: "🗑️ Delete",
-      waMsgCoaching: (b, n, total, paid, bal) => `नमस्कार ${n}, *${b}* कडून आपल्या फीचा तपशील: एकूण फी ₹${total}, जमा ₹${paid}, शिल्लक ₹${bal}. कृपया शिल्लक फी भरून सहकार्य करावे. धन्यवाद!`,
-      waMsgClinic: (b, n, d, bal) => `नमस्कार ${n}, *${b}* मध्ये आपली अपॉइंटमेंट (${d}) निश्चित आहे. शिल्लक फी: ₹${bal}. कृपया वेळेत यावे. धन्यवाद!`
+/*
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+
+QRCode for JavaScript (c) 2009 Kazuhiko Arase, MIT license:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+*/
+/* Vendored QRCode by Kazuhiko Arase (MIT); Node adaptation from qrcode-terminal 0.12.0. See vendor/LICENSE.txt. */
+window.LocalQR = (function(){const modules={},cache={};
+modules['QR8bitByte']=function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+modules['QRBitBuffer']=function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+modules['QRErrorCorrectLevel']=function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+modules['QRMaskPattern']=function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+modules['QRMath']=function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+modules['QRMode']=function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+modules['QRPolynomial']=function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+modules['QRRSBlock']=function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+modules['QRUtil']=function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
     },
-    hi: {
-      coachingBtn: "🎓 कोचिंग क्लास", clinicBtn: "🏥 क्लिनिक / डॉक्टर",
-      totalLbl: "सक्रिय रिकॉर्ड्स", collectedLbl: "जमा राशि", pendingLbl: "बाकी राशि",
-      formCoaching: "नया छात्र जोड़ें", formClinic: "नया मरीज / अपॉइंटमेंट",
-      editTitle: "रिकॉर्ड अपडेट करें", namePh: "पूरा नाम", phonePh: "मोबाइल नंबर (10 अंक)",
-      detailCoaching: "बैच / कक्षा (उदा. 10th Maths)", detailClinic: "समय / समस्या (उदा. 10:30 AM - चेकअप)",
-      totalAmtPh: "कुल फीस / राशि (₹)", paidAmtPh: "जमा राशि / किस्त (₹)",
-      notePh: "नोट / फॉलो-अप (वैकल्पिक)",
-      btnSave: "+ रिकॉर्ड सेव करें", btnUpdate: "✓ बदलाव सेव करें",
-      listTitle: "रिकॉर्ड्स की सूची (Zero-Delete Archive)", searchPh: "नाम या मोबाइल से खोजें...",
-      empty: "कोई रिकॉर्ड नहीं मिला।",
-      paidBadge: "पूरा जमा", partialBadge: "आंशिक जमा", pendingBadge: "बकाया है",
-      wa: "व्हाट्सएप", markFullPaid: "पूरा जमा",
-      archiveBtn: "📦", restoreBtn: "↩️ Restore", deleteBtn: "🗑️ Delete",
-      waMsgCoaching: (b, n, total, paid, bal) => `नमस्ते ${n}, *${b}* से आपकी फीस: कुल ₹${total}, जमा ₹${paid}, बाकी ₹${bal}। कृपया जल्द जमा करें। धन्यवाद!`,
-      waMsgClinic: (b, n, d, bal) => `नमस्ते ${n}, *${b}* में आपकी अपॉइंटमेंट (${d}) कन्फर्म है। बाकी फीस: ₹${bal}। धन्यवाद!`
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
     },
-    en: {
-      coachingBtn: "🎓 Coaching Class", clinicBtn: "🏥 Clinic / Doctor",
-      totalLbl: "Active Records", collectedLbl: "Collected", pendingLbl: "Balance Due",
-      formCoaching: "Add New Student", formClinic: "Add Patient / Appointment",
-      editTitle: "Update Record", namePh: "Full Name", phonePh: "Mobile Number (10 digits)",
-      detailCoaching: "Batch / Class (e.g. 10th Maths)", detailClinic: "Time / Reason (e.g. 10:30 AM - Checkup)",
-      totalAmtPh: "Total Fee / Amount (₹)", paidAmtPh: "Paid Amount / Installment (₹)",
-      notePh: "Note / Follow-up (optional)",
-      btnSave: "+ Save Record", btnUpdate: "✓ Save Changes",
-      listTitle: "Records (Zero-Delete Archive Enabled)", searchPh: "Search by name or phone...",
-      empty: "No records found.",
-      paidBadge: "PAID", partialBadge: "PARTIAL", pendingBadge: "PENDING",
-      wa: "WhatsApp", markFullPaid: "Mark Paid",
-      archiveBtn: "📦", restoreBtn: "↩️ Restore", deleteBtn: "🗑️ Delete",
-      waMsgCoaching: (b, n, total, paid, bal) => `Hello ${n}, your fee summary at *${b}*: Total ₹${total}, Paid ₹${paid}, Balance ₹${bal}. Thank you!`,
-      waMsgClinic: (b, n, d, bal) => `Hello ${n}, your appointment (${d}) at *${b}* is confirmed. Balance due: ₹${bal}. Thank you!`
-    }
-  };
 
-  let config = JSON.parse(localStorage.getItem('smartdesk_config') || '{"bizName":"SmartDesk Pro","bizSub":"कोचिंग क्लास आणि क्लिनिक मॅनेजर v6.1","pin":"1234","upi":"","logo":"","dark":false}');
-  let records = JSON.parse(localStorage.getItem('smartdesk_v6_records') || '[]');
-  let state = { lang: 'mr', mode: 'coaching' };
+    getBCHDigit : function(data) {
 
-  document.getElementById('inDate').valueAsDate = new Date();
-  if (config.dark) {
-    document.body.classList.add('dark-mode');
-    document.getElementById('themeBtn').innerText = '☀️';
-  }
+        var digit = 0;
 
-  function getAmounts(r) {
-    const total = Number(r.totalAmount ?? r.amount ?? 0);
-    const paid = Number(r.paidAmount ?? (r.status === 'paid' ? total : 0));
-    const bal = Math.max(0, total - paid);
-    let status = 'pending';
-    if (total > 0 && bal === 0) status = 'paid';
-    else if (paid > 0 && bal > 0) status = 'partial';
-    return { total, paid, bal, status };
-  }
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
 
-  function toggleTheme() {
-    config.dark = !config.dark;
-    document.body.classList.toggle('dark-mode', config.dark);
-    document.getElementById('themeBtn').innerText = config.dark ? '☀️' : '🌙';
-    saveAll();
-  }
+        return digit;
+    },
 
-  function saveAll() {
-    localStorage.setItem('smartdesk_v6_records', JSON.stringify(records));
-    localStorage.setItem('smartdesk_config', JSON.stringify(config));
-  }
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
 
-  function unlockApp() {
-    const entered = document.getElementById('pinField').value.trim();
-    if (entered === config.pin) {
-      document.getElementById('lockScreen').style.display = 'none';
-      document.getElementById('lockErr').innerText = '';
-    } else {
-      document.getElementById('lockErr').innerText = 'चुकीचा PIN! पुन्हा प्रयत्न करा.';
-    }
-  }
-  function lockApp() {
-    document.getElementById('pinField').value = '';
-    document.getElementById('lockScreen').style.display = 'flex';
-  }
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
 
-  function startVoice(targetId, btn) {
-    const inputEl = document.getElementById(targetId);
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
 
-    if (!SpeechRec) {
-      inputEl.focus();
-      alert('या ब्राउझरमध्ये थेट माईक सपोर्ट नाही. कृपया कीबोर्डवरील 🎤 (Mic) बटन दाबून बोला!');
-      return;
-    }
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
 
-    try {
-      const rec = new SpeechRec();
-      rec.lang = state.lang === 'mr' ? 'mr-IN' : (state.lang === 'hi' ? 'hi-IN' : 'en-IN');
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
+        var a = new QRPolynomial([1], 0);
 
-      btn.classList.add('listening');
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
 
-      rec.onresult = (e) => {
-        const text = e.results[0][0].transcript;
-        inputEl.value = inputEl.value ? inputEl.value + ' ' + text : text;
-        inputEl.focus();
-      };
+        return a;
+    },
 
-      rec.onerror = (event) => {
-        btn.classList.remove('listening');
-        if (event.error === 'not-allowed') {
-          alert('मायक्रोफोन परवानगी नाकारली आहे! ब्राउझर सेटिंग्जमध्ये Microphone "Allow" करा.');
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
         } else {
-          alert('आवाज ओळखता आला नाही (' + event.error + '). पुन्हा प्रयत्न करा किंवा कीबोर्डचा 🎤 वापरा.');
+            throw new Error("type:" + type);
         }
-      };
+    },
 
-      rec.onend = () => { btn.classList.remove('listening'); };
-      rec.start();
-    } catch (err) {
-      btn.classList.remove('listening');
-      alert('व्हॉइस सुरू करता आले नाही. कृपया कीबोर्डवरील 🎤 बटन वापरा.');
-    }
-  }
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
 
-  function isOverdue(r) {
-    const { bal } = getAmounts(r);
-    if (r.archived || bal <= 0 || !r.date) return false;
-    const diffDays = (Date.now() - new Date(r.date).getTime()) / (1000 * 60 * 60 * 24);
-    return diffDays >= 30;
-  }
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
 
-  function setMode(mode) {
-    state.mode = mode;
-    document.getElementById('modeCoaching').classList.toggle('active', mode === 'coaching');
-    document.getElementById('modeClinic').classList.toggle('active', mode === 'clinic');
-    resetForm();
-    applyTranslations();
-    renderRecords();
-  }
+            for (col = 0; col < moduleCount; col++) {
 
-  function changeLang() {
-    state.lang = document.getElementById('langSelect').value;
-    applyTranslations();
-    renderRecords();
-  }
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
 
-  function applyTranslations() {
-    const t = i18n[state.lang];
-    document.getElementById('bizNameDisplay').innerText = config.bizName;
-    document.getElementById('bizSubDisplay').innerText = config.bizSub;
-    document.getElementById('lockTitle').innerText = config.bizName;
-    const logoImg = document.getElementById('headerLogoImg');
-    if (config.logo) { logoImg.src = config.logo; logoImg.style.display = 'block'; }
-    else { logoImg.style.display = 'none'; }
+                for (var r = -1; r <= 1; r++) {
 
-    document.getElementById('modeCoaching').innerText = t.coachingBtn;
-    document.getElementById('modeClinic').innerText = t.clinicBtn;
-    document.getElementById('lblTotal').innerText = t.totalLbl;
-    document.getElementById('lblCollected').innerText = t.collectedLbl;
-    document.getElementById('lblPending').innerText = t.pendingLbl;
-    const isEditing = !!document.getElementById('editId').value;
-    document.getElementById('formTitle').innerText = isEditing ? t.editTitle : (state.mode === 'coaching' ? t.formCoaching : t.formClinic);
-    document.getElementById('inName').placeholder = t.namePh;
-    document.getElementById('inPhone').placeholder = t.phonePh;
-    document.getElementById('inDetail').placeholder = state.mode === 'coaching' ? t.detailCoaching : t.detailClinic;
-    document.getElementById('inTotalAmount').placeholder = t.totalAmtPh;
-    document.getElementById('inPaidAmount').placeholder = t.paidAmtPh;
-    document.getElementById('inNote').placeholder = t.notePh;
-    document.getElementById('btnSave').innerText = isEditing ? t.btnUpdate : t.btnSave;
-    document.getElementById('listTitle').innerText = t.listTitle;
-    document.getElementById('searchInput').placeholder = t.searchPh;
-  }
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
 
-  function saveRecord() {
-    const editId = document.getElementById('editId').value;
-    const name = document.getElementById('inName').value.trim();
-    const phone = document.getElementById('inPhone').value.trim();
-    const detail = document.getElementById('inDetail').value.trim() || '-';
-    const totalAmount = Math.max(0, Number(document.getElementById('inTotalAmount').value) || 0);
-    const paidAmount = Math.min(totalAmount, Math.max(0, Number(document.getElementById('inPaidAmount').value) || 0));
-    const date = document.getElementById('inDate').value || new Date().toISOString().slice(0,10);
-    const payMode = document.getElementById('inPayMode').value;
-    const note = document.getElementById('inNote').value.trim();
+                    for (var c = -1; c <= 1; c++) {
 
-    if (!name || !phone) {
-      alert('कृपया नाव आणि मोबाईल नंबर टाका!');
-      return;
-    }
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
 
-    if (editId) {
-      const idx = records.findIndex(r => r.id == editId);
-      if (idx > -1) records[idx] = { ...records[idx], name, phone, detail, totalAmount, paidAmount, date, payMode, note };
-    } else {
-      records.unshift({
-        id: Date.now(),
-        type: state.mode,
-        name, phone, detail, totalAmount, paidAmount, date, payMode, note,
-        archived: false,
-        attendance: {}
-      });
-    }
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
 
-    saveAll();
-    resetForm();
-    renderRecords();
-  }
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
 
-  function editRecord(id) {
-    const r = records.find(x => x.id === id);
-    if (!r) return;
-    const { total, paid } = getAmounts(r);
-    document.getElementById('editId').value = r.id;
-    document.getElementById('inName').value = r.name;
-    document.getElementById('inPhone').value = r.phone;
-    document.getElementById('inDetail').value = r.detail;
-    document.getElementById('inTotalAmount').value = total;
-    document.getElementById('inPaidAmount').value = paid;
-    document.getElementById('inDate').value = r.date;
-    document.getElementById('inPayMode').value = r.payMode || 'UPI';
-    document.getElementById('inNote').value = r.note || '';
-    document.getElementById('btnCancelEdit').style.display = 'block';
-    applyTranslations();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function resetForm() {
-    document.getElementById('editId').value = '';
-    document.getElementById('inName').value = '';
-    document.getElementById('inPhone').value = '';
-    document.getElementById('inDetail').value = '';
-    document.getElementById('inTotalAmount').value = '';
-    document.getElementById('inPaidAmount').value = '';
-    document.getElementById('inNote').value = '';
-    document.getElementById('inDate').valueAsDate = new Date();
-    document.getElementById('inPayMode').value = 'UPI';
-    document.getElementById('btnCancelEdit').style.display = 'none';
-    applyTranslations();
-  }
-
-  function markFullPaid(id) {
-    const r = records.find(x => x.id === id);
-    if (!r) return;
-    const { total } = getAmounts(r);
-    r.totalAmount = total;
-    r.paidAmount = total;
-    saveAll();
-    renderRecords();
-  }
-
-  function markAttendance(id, status) {
-    const r = records.find(x => x.id === id);
-    if (!r) return;
-    const todayStr = new Date().toISOString().slice(0, 10);
-    if (!r.attendance) r.attendance = {};
-    r.attendance[todayStr] = status;
-    saveAll();
-    renderRecords();
-  }
-
-  function toggleArchive(id) {
-    const r = records.find(x => x.id === id);
-    if (!r) return;
-    if (!r.archived && !confirm('ही नोंद अर्काइव्ह (Archive) मध्ये हलवायची का? (तिथे जाऊन ती कायमची डिलीटही करता येईल)')) return;
-    r.archived = !r.archived;
-    saveAll();
-    renderRecords();
-  }
-
-  function deletePermanently(id) {
-    if (!confirm('ही नोंद कायमची डिलीट करायची का? ती पुन्हा परत मिळणार नाही!')) return;
-    records = records.filter(x => x.id !== id);
-    saveAll();
-    renderRecords();
-  }
-
-  function sendWhatsApp(id) {
-    const r = records.find(x => x.id === id);
-    if (!r) return;
-    const t = i18n[state.lang];
-    const { total, paid, bal } = getAmounts(r);
-    const msg = r.type === 'coaching'
-      ? t.waMsgCoaching(config.bizName, r.name, total, paid, bal)
-      : t.waMsgClinic(config.bizName, r.name, r.detail, bal);
-    const digits = r.phone.replace(/\D/g, '');
-    const waNum = digits.length === 10 ? '91' + digits : digits;
-    window.location.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
-  }
-
-  function openBulkModal() {
-    const dues = records.filter(r => r.type === state.mode && !r.archived && getAmounts(r).bal > 0);
-    const container = document.getElementById('bulkList');
-    if (dues.length === 0) {
-      container.innerHTML = `<div class="empty-state">कोणाचीही बाकी रक्कम नाही! 🎉</div>`;
-    } else {
-      container.innerHTML = dues.map(r => {
-        const { bal } = getAmounts(r);
-        return `
-          <div class="bulk-item">
-            <div>
-              <strong>${r.name}</strong>
-              <div style="font-size:0.78rem; color:var(--muted);">📞 ${r.phone} | शिल्लक: <b style="color:var(--danger);">₹${bal.toLocaleString('en-IN')}</b></div>
-            </div>
-            <button class="btn-sm btn-wa" onclick="sendWhatsApp(${r.id})">💬 पाठवा</button>
-          </div>`;
-      }).join('');
-    }
-    document.getElementById('bulkModal').style.display = 'flex';
-  }
-
-  function openReceipt(id) {
-    const r = records.find(x => x.id === id);
-    if (!r) return;
-    const t = i18n[state.lang];
-    const { total, paid, bal, status } = getAmounts(r);
-    const statusText = status === 'paid' ? t.paidBadge : (status === 'partial' ? t.partialBadge : t.pendingBadge);
-    const logoHtml = config.logo ? `<img src="${config.logo}" class="receipt-logo" alt="Logo"><br>` : '';
-    let qrHtml = '';
-    if (config.upi && bal > 0) {
-      const upiLink = `upi://pay?pa=${encodeURIComponent(config.upi)}&pn=${encodeURIComponent(config.bizName)}&am=${bal}&cu=INR`;
-      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`;
-      qrHtml = `<div class="qr-wrap"><div style="font-size:0.78rem;font-weight:700;margin-bottom:6px;">📲 शिल्लक ₹${bal} भरण्यासाठी QR स्कॅन करा</div><img src="${qrUrl}" alt="UPI QR"><div style="font-size:0.72rem;color:#64748b;margin-top:4px;">UPI: ${config.upi}</div></div>`;
-    }
-    document.getElementById('receiptContent').innerHTML = `
-      <div style="text-align:center; border-bottom:1px solid #cbd5e1; padding-bottom:10px; margin-bottom:10px;">
-        ${logoHtml}
-        <h2 style="color:#1d4ed8;">${config.bizName}</h2>
-        <div style="font-size:0.8rem; color:#64748b;">${config.bizSub}</div>
-      </div>
-      <div class="receipt-row"><span>पावती क्र. (ID)</span><strong>#${String(r.id).slice(-6)}</strong></div>
-      <div class="receipt-row"><span>नाव (Name)</span><strong>${r.name}</strong></div>
-      <div class="receipt-row"><span>मोबाईल</span><strong>${r.phone}</strong></div>
-      <div class="receipt-row"><span>तपशील</span><strong>${r.detail}</strong></div>
-      <div class="receipt-row"><span>तारीख</span><strong>${r.date}</strong></div>
-      <div class="receipt-row"><span>पेमेंट मोड</span><strong>${r.payMode || 'UPI'}</strong></div>
-      <div class="receipt-row"><span>एकूण फी</span><strong>₹${total.toLocaleString('en-IN')}</strong></div>
-      <div class="receipt-row"><span>जमा रक्कम</span><strong style="color:#16a34a;">₹${paid.toLocaleString('en-IN')}</strong></div>
-      <div class="receipt-row"><span>शिल्लक रक्कम</span><strong style="color:#dc2626;">₹${bal.toLocaleString('en-IN')}</strong></div>
-      <div class="receipt-row"><span>स्थिती</span><strong>${statusText}</strong></div>
-      ${r.note ? `<div class="receipt-row"><span>नोट</span><strong>${r.note}</strong></div>` : ''}
-      ${qrHtml}
-      <div style="text-align:center; margin-top:12px; font-size:0.75rem; color:#64748b;">धन्यवाद! ही डिजिटल पावती आहे.</div>
-    `;
-    document.getElementById('receiptModal').style.display = 'flex';
-  }
-
-  function renderRecords() {
-    const t = i18n[state.lang];
-    const q = document.getElementById('searchInput').value.toLowerCase();
-    const stFilter = document.getElementById('filterStatus').value;
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const curMonth = todayStr.slice(0, 7);
-    const modeAll = records.filter(r => r.type === state.mode);
-    const modeActive = modeAll.filter(r => !r.archived);
-    const archivedCnt = modeAll.filter(r => r.archived).length;
-
-    let totalPaidAll = 0, totalBalAll = 0, mPaid = 0, mCash = 0, mUpi = 0, overdueCnt = 0;
-    modeActive.forEach(r => {
-      const { paid, bal } = getAmounts(r);
-      totalPaidAll += paid;
-      totalBalAll += bal;
-      if (isOverdue(r)) overdueCnt++;
-      if (r.date && r.date.startsWith(curMonth) && paid > 0) {
-        mPaid += paid;
-        if (r.payMode === 'Cash') mCash += paid;
-        else mUpi += paid;
-      }
-    });
-
-    document.getElementById('statTotal').innerText = modeActive.length;
-    document.getElementById('statPaid').innerText = '₹' + totalPaidAll.toLocaleString('en-IN');
-    document.getElementById('statPending').innerText = '₹' + totalBalAll.toLocaleString('en-IN');
-    document.getElementById('revMonthLabel').innerText = `चालू महिन्याचे उत्पन्न (${curMonth})`;
-    document.getElementById('revMonthTotal').innerText = `₹${mPaid.toLocaleString('en-IN')} जमा`;
-    document.getElementById('revCash').innerText = `💵 Cash: ₹${mCash.toLocaleString('en-IN')}`;
-    document.getElementById('revUpi').innerText = `📱 UPI/Card: ₹${mUpi.toLocaleString('en-IN')}`;
-    document.getElementById('revOverdueCount').innerText = `⚠️ Overdue: ${overdueCnt}`;
-    document.getElementById('revArchivedCount').innerText = `📦 Archive: ${archivedCnt}`;
-
-    const visible = modeAll.filter(r => {
-      const { status } = getAmounts(r);
-      let matchFilter = true;
-      if (stFilter === 'archived') matchFilter = !!r.archived;
-      else {
-        if (r.archived) return false;
-        if (stFilter === 'today') matchFilter = r.date === todayStr;
-        else if (stFilter === 'overdue') matchFilter = isOverdue(r);
-        else if (stFilter === 'paid' || stFilter === 'partial' || stFilter === 'pending') matchFilter = status === stFilter;
-      }
-      const matchSearch = r.name.toLowerCase().includes(q) || r.phone.includes(q) || (r.note && r.note.toLowerCase().includes(q));
-      return matchFilter && matchSearch;
-    });
-
-    const el = document.getElementById('recordsList');
-    if (visible.length === 0) {
-      el.innerHTML = `<div class="empty-state">${t.empty}</div>`;
-      return;
-    }
-
-    el.innerHTML = visible.map(r => {
-      const ov = isOverdue(r);
-      const { total, paid, bal, status } = getAmounts(r);
-      const badgeClass = status === 'paid' ? 'badge-paid' : (status === 'partial' ? 'badge-partial' : 'badge-pending');
-      const badgeText = status === 'paid' ? t.paidBadge : (status === 'partial' ? t.partialBadge : t.pendingBadge);
-      const todayAtt = (r.attendance && r.attendance[todayStr]) ? r.attendance[todayStr] : null;
-      const attBadge = todayAtt ? `<span class="badge ${todayAtt === 'P' ? 'badge-att-p' : 'badge-att-a'}">आज: ${todayAtt === 'P' ? 'हजर (P)' : 'गैरहजर (A)'}</span>` : '';
-
-      return `
-      <div class="record-item ${ov ? 'is-overdue' : ''} ${r.archived ? 'is-archived' : ''}">
-        <div class="rec-info">
-          <div class="rec-name">${r.name} — एकूण ₹${total.toLocaleString('en-IN')}</div>
-          <div class="rec-meta">
-            जमा: <b style="color:var(--success);">₹${paid.toLocaleString('en-IN')}</b> |
-            शिल्लक: <b style="color:var(--danger);">₹${bal.toLocaleString('en-IN')}</b><br>
-            📞 ${r.phone} | 📌 ${r.detail} | 📅 ${r.date}${r.note ? `<br>📝 ${r.note}` : ''}
-          </div>
-          <span class="badge ${badgeClass}">${badgeText}</span>
-          <span class="badge badge-mode">${r.payMode || 'UPI'}</span>
-          ${ov ? `<span class="badge badge-overdue">⚠️ OVERDUE</span>` : ''}
-          ${attBadge}
-          ${r.archived ? `<span class="badge badge-archived">📦 ARCHIVED</span>` : ''}
-        </div>
-        <div class="rec-actions">
-          ${r.archived ? `
-            <button class="btn-sm btn-restore" onclick="toggleArchive(${r.id})">${t.restoreBtn}</button>
-            <button class="btn-sm btn-delete" onclick="deletePermanently(${r.id})">${t.deleteBtn}</button>
-          ` : `
-            ${r.type === 'coaching' ? `
-              <button class="btn-sm btn-att-p" onclick="markAttendance(${r.id}, 'P')" title="हजर">P</button>
-              <button class="btn-sm btn-att-a" onclick="markAttendance(${r.id}, 'A')" title="गैरहजर">A</button>
-            ` : ''}
-            <button class="btn-sm btn-wa" onclick="sendWhatsApp(${r.id})">💬 ${t.wa}</button>
-            ${bal > 0 ? `<button class="btn-sm btn-toggle" onclick="markFullPaid(${r.id})">${t.markFullPaid}</button>` : ''}
-            <button class="btn-sm btn-print" onclick="openReceipt(${r.id})">🧾</button>
-            <button class="btn-sm btn-edit" onclick="editRecord(${r.id})">✏️</button>
-            <button class="btn-sm btn-archive" onclick="toggleArchive(${r.id})" title="Archive">${t.archiveBtn}</button>
-          `}
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  function handleLogoUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => { config.logo = e.target.result; };
-    reader.readAsDataURL(file);
-  }
-  function removeLogo() {
-    config.logo = '';
-    document.getElementById('setLogoFile').value = '';
-  }
-
-  function openSettings() {
-    document.getElementById('setBizName').value = config.bizName;
-    document.getElementById('setBizSub').value = config.bizSub;
-    document.getElementById('setUpi').value = config.upi || '';
-    document.getElementById('setPin').value = config.pin;
-    document.getElementById('settingsModal').style.display = 'flex';
-  }
-  function saveSettings() {
-    config.bizName = document.getElementById('setBizName').value.trim() || 'SmartDesk Pro';
-    config.bizSub = document.getElementById('setBizSub').value.trim() || '';
-    config.upi = document.getElementById('setUpi').value.trim();
-    config.pin = document.getElementById('setPin').value.trim() || '1234';
-    saveAll();
-    applyTranslations();
-    closeModal('settingsModal');
-  }
-  function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-
-  function exportCSV() {
-    const modeData = records.filter(r => r.type === state.mode);
-    if (!modeData.length) return alert('एक्सपोर्ट करण्यासाठी डेटा नाही.');
-    let csv = 'Name,Phone,Detail,TotalAmount,PaidAmount,Balance,PayMode,Status,Date,Note,Archived\n';
-    modeData.forEach(r => {
-      const { total, paid, bal, status } = getAmounts(r);
-      csv += `"${r.name}","${r.phone}","${r.detail}",${total},${paid},${bal},"${r.payMode || 'UPI'}",${status},${r.date},"${r.note || ''}",${r.archived ? 'Yes' : 'No'}\n`;
-    });
-    downloadFile(csv, `SmartDesk_${state.mode}.csv`, 'text/csv');
-  }
-
-  function backupJSON() {
-    downloadFile(JSON.stringify({ config, records }, null, 2), 'SmartDesk_Backup.json', 'application/json');
-  }
-
-  function restoreJSON(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      try {
-        const data = JSON.parse(e.target.result);
-        if (Array.isArray(data.records)) {
-          records = data.records;
-          if (data.config) config = data.config;
-          saveAll();
-          applyTranslations();
-          renderRecords();
-          alert('बॅकअप यशस्वीरित्या रिस्टोअर झाला!');
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
         }
-      } catch { alert('चुकीची बॅकअप फाईल!'); }
-    };
-    reader.readAsText(file);
-  }
 
-  function downloadFile(content, filename, type) {
-    const blob = new Blob([content], { type });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    a.click();
-  }
+        // LEVEL2
 
-  applyTranslations();
-  renderRecords();
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+modules['index']=function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+function load(name){name=name.replace(/^\.\//,''); if(cache[name])return cache[name].exports;let m={exports:{}};cache[name]=m;modules[name](m,m.exports,load);return m.exports;} return load('index');})();
+</script><script>
+/* Core domain logic. No external network calls. Monetary values are integer paise. */
+(function(root){
+'use strict';
+const clone=x=>JSON.parse(JSON.stringify(x)), uid=()=>crypto.randomUUID(), now=()=>new Date().toISOString();
+const date=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const money=x=>'₹'+(x/100).toLocaleString('en-IN',{maximumFractionDigits:2});
+function paise(x){const s=String(x).trim();if(!/^\d+(\.\d{1,2})?$/.test(s))throw Error('Enter a valid non-negative amount (max. 2 decimals).');const n=Math.round(Number(s)*100);if(!Number.isSafeInteger(n)||n>100000000000)throw Error('Amount exceeds limit.');return n;}
+function validDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const dt=new Date(s+'T12:00:00');return Number.isFinite(+dt)&&date(dt)===s;}
+function phone(s){const d=String(s).replace(/[\s+()-]/g,'');if(!/^\d{10,15}$/.test(d))throw Error('Enter 10–15 phone digits.');return d;}
+function balance(r,db){const paid=db.payments.filter(p=>p.recordId===r.id).reduce((n,p)=>n+p.amount,0);return {paid,due:r.total-paid};}
+function fresh(){return {schema:8,workspaceId:uid(),config:{lang:'mr',theme:'light',autoLock:5,profiles:{coaching:{name:'SmartDesk Class & Tuition',description:'',upi:'',logo:'',registration:''},clinic:{name:'SmartDesk Clinic',description:'',upi:'',logo:'',registration:''}}},records:[],payments:[],expenses:[],attendance:[],tests:[],materials:[],enquiries:[],vitals:[],prescriptions:[],appointments:[],audit:[],conflicts:[],legacyImports:[],education:[]};}
+const arrays=['records','payments','expenses','attendance','tests','materials','enquiries','vitals','prescriptions','appointments','audit','conflicts','legacyImports','education'];
+function validate(db){if(!db||db.schema!==8||typeof db.workspaceId!=='string'||!db.config?.profiles?.coaching||!db.config?.profiles?.clinic)throw Error('Unsupported vault format.');if(db.education===undefined)db.education=[];for(const k of arrays){if(!Array.isArray(db[k]))throw Error('Missing data: '+k);const ids=new Set();for(const v of db[k]){if(!v||typeof v.id!=='string'||ids.has(v.id))throw Error('Invalid or duplicate identity: '+k);ids.add(v.id);}}const byId=new Map(db.records.map(r=>[r.id,r]));for(const r of db.records){if(!['coaching','clinic'].includes(r.mode)||typeof r.name!=='string'||typeof r.phone!=='string'||!Number.isSafeInteger(r.total)||r.total<0||!validDate(r.date))throw Error('Invalid record.');}for(const p of db.payments){if(!Number.isSafeInteger(p.amount)||!validDate(p.date)||!byId.has(p.recordId)||p.mode!==byId.get(p.recordId).mode)throw Error('Invalid payment.');}const paid=new Map();db.payments.forEach(p=>paid.set(p.recordId,(paid.get(p.recordId)||0)+p.amount));for(const r of db.records){const n=paid.get(r.id)||0;if(n<0||n>r.total)throw Error('Invalid payment balance.');}for(const e of db.expenses){if(!['coaching','clinic'].includes(e.mode)||!Number.isSafeInteger(e.amount)||e.amount<=0||!validDate(e.date))throw Error('Invalid expense.');}for(const e of db.education)validateEducation(db,e);return db;}
+function add(db,k,value){const row={...value,id:uid(),created:now()};db[k].push(row);return row;}
+function audit(db,action,mode,detail){return add(db,'audit',{action,mode,detail});}
+function upsertRecord(db,mode,data,id){if(!['clinic','coaching'].includes(mode))throw Error('Invalid mode.');const name=String(data.name||'').trim();if(!name)throw Error('Name is required.');const fields={name,phone:phone(data.phone),detail:String(data.detail||'').trim(),date:String(data.date),dueDate:String(data.dueDate||''),dob:String(data.dob||''),note:String(data.note||''),total:paise(data.total||'0')};for(const k of ['date','dueDate','dob'])if((k==='date'||fields[k])&&!validDate(fields[k]))throw Error('Invalid date.');let r;if(id){r=db.records.find(x=>x.id===id&&x.mode===mode);if(!r)throw Error('Record missing.');if(fields.total<balance(r,db).paid)throw Error('Total cannot be below recorded payments.');const oldDate=r.date;audit(db,'record.edit',mode,{before:clone(r),after:fields});Object.assign(r,fields);if(mode==='clinic'&&(!r.token||oldDate!==fields.date))r.token=nextToken(db,fields.date);}else{r=add(db,'records',{...fields,mode,archived:false,token:mode==='clinic'?nextToken(db,fields.date):null});if(data.initial&&paise(data.initial)>0)payment(db,r.id,data.initial,data.date,data.method||'Cash','Opening payment');audit(db,'record.add',mode,{id:r.id});}return r;}
+function nextToken(db,date){return 1+Math.max(0,...db.records.filter(r=>r.mode==='clinic'&&r.date===date).map(r=>Number(r.token)||0),...db.appointments.filter(r=>r.date===date).map(r=>Number(r.token)||0));}
+function payment(db,id,amount,d,method,note='',reverseId=null){const r=db.records.find(x=>x.id===id);if(!r)throw Error('Record missing.');if(!validDate(d)||!['Cash','UPI','Card','Bank','Other'].includes(method))throw Error('Invalid payment details.');let n=paise(amount);if(!n)throw Error('Payment must be positive.');if(reverseId){const original=db.payments.find(x=>x.id===reverseId&&x.recordId===id&&x.amount>0);if(!original||db.payments.some(x=>x.reverses===reverseId)||n!==original.amount)throw Error('Invalid or already reversed payment.');n=-n;}const b=balance(r,db);if(b.paid+n<0||b.due-n<0)throw Error('Payment exceeds balance.');const p=add(db,'payments',{recordId:id,mode:r.mode,amount:n,date:d,method,note,reverses:reverseId});audit(db,reverseId?'payment.reverse':'payment.add',r.mode,{id:p.id,recordId:id});return p;}
+function archive(db,k,id){const r=db[k].find(x=>x.id===id);if(!r)throw Error('Item missing.');r.archived=!r.archived;audit(db,r.archived?'archive':'restore',r.mode||'coaching',{kind:k,id});return r;}
+function attendance(db,id,d,status){const r=db.records.find(x=>x.id===id&&x.mode==='coaching'&&!x.archived);if(!r||!validDate(d)||!['P','A','L'].includes(status))throw Error('Invalid attendance.');return add(db,'attendance',{recordId:id,mode:'coaching',date:d,status});}
+function currentAttendance(db,id){const m=new Map();for(const a of db.attendance.filter(a=>a.recordId===id))m.set(a.date,a);return [...m.values()];}
+function attStats(db,id,year=''){const a=currentAttendance(db,id).filter(x=>!year||x.date.startsWith(year)),p=a.filter(x=>x.status==='P').length,l=a.filter(x=>x.status==='L').length,abs=a.filter(x=>x.status==='A').length;return {p,l,a:abs,pct:p+abs+l?Math.round(100*(p+l)/(p+l+abs)):0};}
+function report(db,mode,month){const records=db.records.filter(r=>r.mode===mode&&!r.archived);const payments=db.payments.filter(p=>p.mode===mode&&p.date.startsWith(month)),expenses=db.expenses.filter(p=>p.mode===mode&&!p.archived&&p.date.startsWith(month));const collected=payments.reduce((s,p)=>s+p.amount,0),cost=expenses.reduce((s,p)=>s+p.amount,0);return {count:records.length,due:records.reduce((s,r)=>s+balance(r,db).due,0),paid:records.reduce((s,r)=>s+balance(r,db).paid,0),collected,cost,net:collected-cost,methods:Object.fromEntries(['Cash','UPI','Card','Bank','Other'].map(m=>[m,payments.filter(p=>p.method===m).reduce((s,p)=>s+p.amount,0)]))};}
+function overdue(r,db,t=date()){if(r.archived||balance(r,db).due<=0)return false;const due=r.dueDate||date(new Date(new Date(r.date+'T12:00:00').getTime()+30*864e5));return due<t;}
+function csvParse(s){let rows=[],row=[],field='',quoted=false;for(let i=0;i<s.length;i++){let c=s[i];if(quoted){if(c==='"'&&s[i+1]==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"'&&field==='')quoted=true;else if(c===','){row.push(field);field='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(field);if(row.some(x=>x.trim()))rows.push(row);row=[];field='';}else field+=c;}if(quoted)throw Error('Unclosed CSV quote.');row.push(field);if(row.some(x=>x.trim()))rows.push(row);return rows;}
+function csv(rows){return rows.map(r=>r.map(v=>{let s=String(v??'');if(/^[\s]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}).join(',')).join('\r\n');}
+function merge(db,incoming){validate(db);validate(incoming);let added=0,conflicts=0;for(const k of arrays.filter(x=>x!=='conflicts'))for(const row of incoming[k]){const old=db[k].find(x=>x.id===row.id);if(!old){db[k].push(clone(row));added++;}else if(JSON.stringify(old)!==JSON.stringify(row)){add(db,'conflicts',{collection:k,item:clone(row),existing:clone(old)});conflicts++;}}for(const row of incoming.conflicts)if(!db.conflicts.some(x=>x.id===row.id))db.conflicts.push(clone(row));audit(db,'backup.merge','system',{added,conflicts});validate(db);return {added,conflicts};}
+const enc=new TextEncoder(),dec=new TextDecoder();
+function b64(a){let s='';for(const x of new Uint8Array(a))s+=String.fromCharCode(x);return btoa(s);}
+function un64(s){return Uint8Array.from(atob(s),x=>x.charCodeAt(0));}
+async function derive(pass,salt){if(!crypto?.subtle)throw Error('Open the app on HTTPS or localhost.');const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function seal(db,key,salt){validate(db);const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('SmartDesk/v8')},key,enc.encode(JSON.stringify(db)));return {format:'smartdesk-v8-encrypted',revision:uid(),salt:b64(salt),iv:b64(iv),cipher:b64(cipher)};}
+async function decrypt(box,pass){if(box?.format!=='smartdesk-v8-encrypted')throw Error('Not an encrypted SmartDesk v8 backup.');const salt=un64(box.salt);if(salt.length!==16||un64(box.iv).length!==12)throw Error('Invalid encryption metadata.');const key=await derive(pass,salt);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(box.iv),additionalData:enc.encode('SmartDesk/v8')},key,un64(box.cipher));return {db:validate(JSON.parse(dec.decode(plain))),key,salt};}
+function legacy(db,d){if(!d||!Array.isArray(d.records))throw Error('Invalid legacy backup.');const existing=new Set(db.legacyImports.map(x=>x.fingerprint));let count=0,skipped=0;for(const r of d.records){const fingerprint='records/'+String(r.id);if(existing.has(fingerprint)){skipped++;continue;}const mode=r.type==='clinic'?'clinic':'coaching';const total=Math.max(0,Number(r.totalAmount??r.amount??0)||0),paid=Math.max(0,Math.min(total,Number(r.paidAmount??(r.status==='paid'?total:0))||0));const newR=upsertRecord(db,mode,{name:r.name,phone:r.phone,detail:r.detail,date:validDate(r.date)?r.date:date(),dob:validDate(r.dob)?r.dob:'',note:r.note,total:total.toFixed(2),initial:paid.toFixed(2),method:['Cash','UPI','Card','Bank','Other'].includes(r.payMode)?r.payMode:'Other'});newR.archived=!!r.archived;for(const [d,s] of Object.entries(r.attendance||{}))if(validDate(d)&&['P','A','L'].includes(s))add(db,'attendance',{recordId:newR.id,mode,date:d,status:s});if(r.vitals&&Object.keys(r.vitals).length)add(db,'vitals',{mode,recordId:newR.id,date:newR.date,...clone(r.vitals)});if(r.rx)add(db,'prescriptions',{mode,recordId:newR.id,date:newR.date,...clone(r.rx),status:'legacy draft'});add(db,'legacyImports',{fingerprint,original:clone(r),recordId:newR.id});existing.add(fingerprint);count++;}for(const [oldK,k,kind] of [['expenses','expenses','expense'],['studyNotes','materials','notes'],['homeworks','materials','homework'],['enquiries','enquiries','enquiry']])for(const x of d[oldK]||[]){const f=oldK+'/'+String(x.id);if(existing.has(f))continue;const original=clone(x);if(k==='expenses'&&Number(x.amount)>0)add(db,k,{mode:'coaching',title:String(x.title||'Legacy expense'),amount:paise(Number(x.amount).toFixed(2)),date:validDate(x.date)?x.date:date(),category:String(x.cat||'Other'),archived:false,legacyUnassigned:true});else if(k==='materials')add(db,k,{mode:'coaching',kind,batch:String(x.batch||'all'),title:String(x.title||x.subject||kind),text:String(x.text||''),link:String(x.link||''),date:validDate(x.date)?x.date:date(),archived:false});else if(k==='enquiries')add(db,k,{mode:'coaching',name:String(x.name||''),phone:String(x.phone||''),batch:String(x.batch||''),note:String(x.note||''),date:validDate(x.date)?x.date:date(),status:'New',archived:false});add(db,'legacyImports',{fingerprint:f,original});existing.add(f);}if(d.config)add(db,'legacyImports',{fingerprint:'config/'+uid(),original:clone({...d.config,pin:'[not imported]'})});audit(db,'legacy.import','system',{count,skipped});return {count,skipped};}
+/* v8.1 extension: schema remains 8, optional education array for compatible vault upgrades. */
+const EDU_KINDS=['achievement','syllabus','diary','feedback','leave','activity','teacher','request','communication','attender','gallery','calendar'];
+const EDU_STATUS={achievement:['Recorded','Verified'],syllabus:['Planned','In progress','Completed'],diary:['Recorded','Reviewed'],feedback:['Draft','Reviewed'],leave:['Pending','Approved','Rejected','Cancelled'],activity:['Planned','Completed','Cancelled'],teacher:['Active','Inactive'],request:['Pending','In progress','Resolved','Rejected'],communication:['Draft','Contacted','Closed'],attender:['Pending','Confirmed by staff','Revoked'],gallery:['Private','Approved for local display'],calendar:['Planned','Completed','Cancelled']};
+const STUDENT_ONLY=['achievement','diary','feedback','leave','request','communication','attender'];
+function validateEducation(db,e){
+ const bad=()=>{throw Error('Invalid education record.');};
+ if(e.mode!=='coaching'||!EDU_KINDS.includes(e.kind)||typeof e.title!=='string'||!e.title.trim()||e.title.length>180||!validDate(e.date)||!EDU_STATUS[e.kind].includes(e.status)||typeof e.archived!=='boolean')bad();
+ if(typeof e.studentId!=='string'||typeof e.batch!=='string'||typeof e.subject!=='string'||typeof e.detail!=='string'||e.detail.length>4000||typeof e.endDate!=='string'||typeof e.contact!=='string'||typeof e.relationship!=='string'||typeof e.media!=='string')bad();
+ if(STUDENT_ONLY.includes(e.kind)&&!e.studentId)bad();
+ if(e.studentId&&!db.records.some(r=>r.id===e.studentId&&r.mode==='coaching'))bad();
+ if(e.endDate&&(!validDate(e.endDate)||e.endDate<e.date))bad();
+ if(e.kind==='leave'&&!e.endDate)bad();
+ if(e.kind==='syllabus'&&(!e.batch||!e.subject||!Number.isInteger(e.progress)||e.progress<0||e.progress>100||(e.status==='Completed'&&e.progress!==100)))bad();
+ if(e.kind==='teacher'&&(!e.subject||!e.batch))bad();
+ if(e.kind==='attender'&&(!e.relationship||!e.contact||(e.status==='Confirmed by staff'&&!e.consent)))bad();
+ if(e.contact)phone(e.contact);
+ if(e.kind==='gallery'&&(!e.consent||!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(e.media)||e.media.length>670000))bad();
+ if(e.kind!=='gallery'&&e.media)bad();
+ if(e.kind==='feedback'&&(!Number.isInteger(e.progress)||e.progress<1||e.progress>5))bad();
+ if(e.kind==='calendar'&&!['Exam','Homework','Event','Meeting','Other'].includes(e.category))bad();
+ if(e.teacherId&&(!db.education.some(x=>x.id===e.teacherId&&x.kind==='teacher')))bad();
+ return e;
+}
+function educationSave(db,data,id=null){
+ const old=id?db.education.find(e=>e.id===id):null;
+ if(id&&(!old||old.archived||old.kind!==data.kind))throw Error('Invalid or archived item.');
+ let e={mode:'coaching',kind:data.kind,title:String(data.title||'').trim(),studentId:String(data.studentId||''),batch:String(data.batch||''),subject:String(data.subject||''),detail:String(data.detail||'').trim(),date:String(data.date||''),endDate:String(data.endDate||''),status:String(data.status||''),progress:Number(data.progress||0),contact:String(data.contact||''),relationship:String(data.relationship||''),teacherId:String(data.teacherId||''),category:String(data.category||''),consent:data.consent===true,media:String(data.media||''),archived:false};
+ if(e.studentId){const r=db.records.find(r=>r.id===e.studentId);if(!r||r.archived||r.mode!=='coaching')throw Error('Choose an active student.');e.batch=r.detail||'';}
+ if(e.kind==='syllabus'){if(e.progress===100)e.status='Completed';else if(e.status==='Completed')throw Error('Completed requires 100% progress.');}
+ if(e.kind==='attender'&&e.status==='Confirmed by staff'&&!e.consent)throw Error('Staff must confirm guardian authorization.');
+ validateEducation(db,e);
+ if(old){audit(db,'education.edit','coaching',{before:clone(old),after:{...e,media:e.media?'[encrypted media]':''}});Object.assign(old,e);return old;}
+ const item=add(db,'education',e);audit(db,'education.add','coaching',{id:item.id,kind:e.kind});return item;
+}
+function educationSummary(db,studentId,month){
+ const r=db.records.find(r=>r.id===studentId&&r.mode==='coaching');if(!r)throw Error('Student not found.');
+ if(!/^\d{4}-\d{2}$/.test(month)||!validDate(month+'-01'))throw Error('Invalid month.');
+ const a=currentAttendance(db,r.id).filter(x=>x.date.startsWith(month)),p=a.filter(x=>x.status==='P').length,l=a.filter(x=>x.status==='L').length,abs=a.filter(x=>x.status==='A').length;
+ const scores=db.tests.filter(x=>!x.archived&&x.date.startsWith(month)).map(x=>{const y=x.scores.find(z=>z.id===r.id);return y?{title:x.title,date:x.date,marks:y.marks,max:x.max,absent:y.absent}:null;}).filter(Boolean);
+ const scored=scores.filter(x=>x.marks!==null),total=scored.reduce((s,x)=>s+x.marks,0),max=scored.reduce((s,x)=>s+x.max,0);
+ const items=db.education.filter(x=>!x.archived&&x.studentId===r.id&&x.date.startsWith(month));
+ const topics=db.education.filter(x=>x.kind==='syllabus'&&!x.archived&&(x.batch===r.detail||x.batch==='all'));
+ return {name:r.name,batch:r.detail,attendance:{p,a:abs,l,pct:a.length?Math.round(100*p/a.length):null},scores,average:max?Math.round(100*total/max):null,items,topics,syllabus:topics.length?Math.round(topics.reduce((s,x)=>s+x.progress,0)/topics.length):null,due:balance(r,db).due};
+}
+const API={clone,uid,now,date,money,paise,validDate,phone,balance,fresh,validate,add,audit,upsertRecord,nextToken,payment,archive,attendance,currentAttendance,attStats,report,overdue,csvParse,csv,merge,derive,seal,decrypt,legacy,EDU_KINDS,EDU_STATUS,STUDENT_ONLY,educationSave,educationSummary};
+if(typeof module!=='undefined')module.exports=API;else root.Core=API;
+})(globalThis);
+
+</script><script>
+/* SmartDesk Pro 8.1.1 tuition workspace — all records remain in the encrypted local vault. */
+let eduKind='home',eduStudent='',eduBatch='all',eduMonth='',eduArchived=false;
+const eduNames={
+ home:['विद्यार्थी व पालक सेवा','विद्यार्थी और अभिभावक सेवाएं','Student & parent services'],
+ achievement:['यश आणि पुरस्कार','उपलब्धियां','Achievements'],syllabus:['अभ्यासक्रम','पाठ्यक्रम','Syllabus'],diary:['विद्यार्थी डायरी','छात्र डायरी','Student diary'],feedback:['अभ्यास अभिप्राय','अध्ययन प्रतिक्रिया','Learning feedback'],performance:['शैक्षणिक प्रगती','शैक्षणिक प्रदर्शन','Academic performance'],leave:['रजेचे अर्ज','अवकाश आवेदन','Leave requests'],activity:['क्लासमधील इतर उपक्रम','क्लास की अन्य गतिविधियां','Class activities'],teacher:['विषय शिक्षक','विषय शिक्षक','Subject teachers'],request:['पालकांच्या विनंत्या','अभिभावक अनुरोध','Parent requests'],communication:['पालक-क्लास संवाद','अभिभावक-क्लास संवाद','Class / tuition communication'],attender:['अधिकृत सहाय्यक व्यक्ती','अधिकृत सहायक व्यक्ति','Authorized attendant'],gallery:['फोटो गॅलरी','फोटो गैलरी','Gallery'],calendar:['परीक्षा व गृहपाठ दिनदर्शिका','परीक्षा व गृहकार्य कैलेंडर','Academic calendar'],student:['विद्यार्थी डॅशबोर्ड','छात्र डैशबोर्ड','Student dashboard'],notice:['सूचना व परिपत्रके','सूचनाएं व परिपत्र','Circulars / announcements'],support:['अभ्यास साहित्य','अध्ययन सामग्री','Student support material'],attendance:['हजेरी','उपस्थिति','Attendance']
+};
+const E=k=>eduNames[k]?t(...eduNames[k]):k;
+const eduIcons={achievement:'🏅',syllabus:'▤',diary:'✎',feedback:'◉',performance:'↗',leave:'◷',activity:'★',teacher:'♟',request:'☷',communication:'✉',attender:'✓',gallery:'▧',calendar:'▦',student:'◯',notice:'⚑',support:'▧',attendance:'✓'};
+const eduList=()=>db.education||[];
+const eduRecords=()=>db.records.filter(r=>r.mode==='coaching'&&!r.archived);
+const eduGet=id=>eduList().find(x=>x.id===id);
+const eduPerson=id=>db.records.find(r=>r.id===id&&r.mode==='coaching');
+const eduText=(mr,hi,en)=>t(mr,hi,en);
+const eduStatus=x=>({Planned:t('नियोजित','नियोजित','Planned'),'In progress':t('प्रगतीत','प्रगति में','In progress'),Completed:t('पूर्ण','पूर्ण','Completed'),Pending:t('प्रलंबित','लंबित','Pending'),Approved:t('मंजूर','स्वीकृत','Approved'),Rejected:t('नामंजूर','अस्वीकृत','Rejected'),Cancelled:t('रद्द','रद्द','Cancelled'),Resolved:t('निराकरण','हल','Resolved'),Recorded:t('नोंदवले','दर्ज','Recorded'),Reviewed:t('पडताळले','समीक्षित','Reviewed'),Draft:t('मसुदा','मसौदा','Draft')})[x]||x;
+function eduReset(){eduKind='home';eduStudent='';eduBatch='all';eduMonth=C.date().slice(0,7);eduArchived=false;}
+function eduGo(k){if(mode!=='coaching')return;eduKind=k;eduStudent='';eduBatch='all';eduArchived=false;if(!eduMonth)eduMonth=C.date().slice(0,7);page='education';render();window.scrollTo(0,0);}
+function eduTile(kind,description=''){return '<button type="button" class="edu-tile" data-action="eduGo" data-id="'+esc(kind)+'"><span class="edu-icon">'+eduIcons[kind]+'</span><span><b>'+esc(E(kind))+'</b>'+(description?'<small>'+esc(description)+'</small>':'')+'</span><span class="edu-arrow">›</span></button>';}
+function eduHome(){
+ const n=eduList().filter(r=>!r.archived),count=k=>n.filter(r=>r.kind===k&&r.status==='Pending').length;
+ const topics=n.filter(r=>r.kind==='syllabus'),pct=topics.length?Math.round(topics.reduce((a,b)=>a+b.progress,0)/topics.length)+'%':'—';
+ const section=(title,ks)=>panel(title,'<div class="edu-grid">'+ks.map(k=>eduTile(k)).join('')+'</div>');
+ return heading(E('home'),t('क्लास व ट्युशन व्यवस्थापन · संस्थाचालक','कोचिंग व ट्यूशन · संचालक','Coaching & tuition · owner workspace'))+'<div class="stats">'+stat(T('student'),eduRecords().length)+stat(E('leave'),count('leave'),'accent')+stat(E('request'),count('request'))+stat(E('syllabus'),pct,'accent')+'</div>'+section(t('शैक्षणिक सेवा','शैक्षणिक सेवाएं','Academic services'),['student','achievement','syllabus','attendance','diary','feedback','performance'])+section(t('विद्यार्थी सेवा','विद्यार्थी सेवाएं','Student services'),['leave','notice','support','activity','teacher','calendar'])+section(t('पालक सेवा','अभिभावक सेवाएं','Parent services'),['request','communication','attender'])+section(t('इतर सेवा','अन्य सेवाएं','Other services'),['gallery'])+'<div class="notice">'+esc(t('हे संस्थाचालकाचे स्थानिक कार्यक्षेत्र आहे. पालक, शिक्षक आणि विद्यार्थी यांचे स्वतंत्र ऑनलाइन लॉगिन व सिंक उपलब्ध नाही.','यह संचालक का स्थानीय कार्यक्षेत्र है। अलग ऑनलाइन लॉगिन और सिंक उपलब्ध नहीं है।','This is the owner’s local workspace. Independent teacher, student and parent accounts or sync require a secure backend.'))+'</div>';
+}
+function eduStudentOptions(all=false){return [...(all?[['',t('सर्व विद्यार्थी','सभी छात्र','All students')]]:[]),...eduRecords().map(r=>[r.id,r.name+' · '+(r.detail||'—')])];}
+function eduBatches(){return [['all',T('all')],...batches()];}
+function eduTop(kind,sub='',action=''){return heading(E(kind),sub,action||buttons('‹ '+E('home'),'eduGo','home'));}
+function eduProfile(){
+ const id=eduStudent||eduRecords()[0]?.id||'';
+ let html=eduTop(eduKind,t('एका विद्यार्थ्याचा महिन्यानुसार अहवाल','एक छात्र की मासिक रिपोर्ट','Monthly report for one student'),buttons('‹ '+E('home'),'eduGo','home'));
+ if(!id)return html+panel(T('student'),empty(),buttons('+ '+T('add'),'recordNew'));
+ const s=C.educationSummary(db,id,eduMonth||C.date().slice(0,7));
+ const pct=v=>v===null?'—':v+'%';
+ html+='<section class="panel"><div class="toolbar"><div style="flex:1"><label for="eduStudent">'+T('student')+'</label><select id="eduStudent">'+options(eduStudentOptions(),id)+'</select></div><div><label for="eduMonth">'+T('month')+'</label><input type="month" id="eduMonth" value="'+esc(eduMonth||C.date().slice(0,7))+'"></div></div><div class="edu-profile"><div class="edu-avatar">'+esc(s.name.slice(0,1).toUpperCase())+'</div><div><h2>'+esc(s.name)+'</h2><p class="muted">'+esc(s.batch||'—')+'</p></div></div><div class="stats">'+stat(T('attendance'),pct(s.attendance.pct),'accent')+stat(E('performance'),pct(s.average),'accent')+stat(E('syllabus'),pct(s.syllabus))+stat(T('due'),C.money(s.due),'danger')+'</div><div class="actions">'+buttons(T('progress'),'eduReport',id,'primary')+buttons(T('history'),'history',id)+'</div></section>';
+ html+=panel(T('attendance'),'<div class="stats">'+stat('P · '+t('हजर','उपस्थित','Present'),s.attendance.p)+stat('A · '+t('गैरहजर','अनुपस्थित','Absent'),s.attendance.a)+stat('L · '+t('रजा','अवकाश','Leave'),s.attendance.l)+'</div>');
+ html+=panel(T('tests'),s.scores.map(x=>row(x.title,esc(x.date)+' · '+esc(x.marks===null?(x.absent?'AB':'—'):x.marks+'/'+x.max))).join('')||empty());
+ html+=panel(E('syllabus'),s.topics.map(x=>row(x.title,esc(x.subject)+' · '+esc(x.date)+'<div class="edu-progress"><i style="width:'+x.progress+'%"></i></div>',badge(x.progress+'%'))).join('')||empty());
+ for(const k of ['achievement','diary','feedback','leave'])html+=panel(E(k),s.items.filter(x=>x.kind===k).map(eduRow).join('')||empty());
+ return html;
+}
+function eduRow(x){const student=eduPerson(x.studentId);const meta=[student?.name,x.batch&&x.batch!=='all'?x.batch:'',x.subject,x.date,x.endDate&&x.endDate!==x.date?'→ '+x.endDate:'',x.relationship,x.contact].filter(Boolean).map(esc).join(' · ');
+ const media=x.kind==='gallery'&&validLogo(x.media)?'<img class="edu-photo" loading="lazy" alt="'+esc(x.title)+'" src="'+esc(x.media)+'">':'';
+ const progress=x.kind==='syllabus'?'<div class="edu-progress"><i style="width:'+x.progress+'%"></i></div>'+x.progress+'%':x.kind==='feedback'?' · '+x.progress+'/5':'';
+ const status=badge(eduStatus(x.status),['Rejected','Revoked','Cancelled'].includes(x.status)?'red':x.status==='Pending'?'warn':'');
+ return '<div class="edu-entry">'+media+row(x.title,meta+progress+(x.detail?'<br>'+esc(x.detail):'')+(x.teacherId?'<br>'+esc(eduGet(x.teacherId)?.title||''):'')+(x.category?' · '+esc(x.category):''),x.archived?buttons(T('restore'),'eduArchive',x.id):buttons(T('edit'),'eduEdit',x.id)+(['leave','request','syllabus','communication','activity','calendar','attender'].includes(x.kind)?buttons(T('status'),'eduUpdate',x.id):'')+(['communication','request','leave','feedback'].includes(x.kind)&&student?buttons('WhatsApp','eduShare',x.id):'')+buttons(T('archive'),'eduArchive',x.id),status+(x.archived?badge(T('archived'),'gray'):''))+'</div>';
+}
+function eduCalendar(){
+ const m=eduMonth||C.date().slice(0,7),entries=[];
+ eduList().filter(x=>['calendar','activity','syllabus','leave'].includes(x.kind)&&!x.archived&&x.date.startsWith(m)).forEach(x=>entries.push({date:x.date,title:x.title,type:E(x.kind),meta:x.status,id:x.id,kind:'edu'}));
+ db.tests.filter(x=>!x.archived&&x.date.startsWith(m)).forEach(x=>entries.push({date:x.date,title:x.title,type:T('tests'),meta:x.batch,id:x.id,kind:'test'}));
+ db.materials.filter(x=>!x.archived&&x.kind==='homework'&&x.date.startsWith(m)).forEach(x=>entries.push({date:x.date,title:x.title,type:T('homework'),meta:x.batch,id:x.id,kind:'material'}));
+ entries.sort((a,b)=>a.date.localeCompare(b.date));
+ return eduTop('calendar','',buttons('+ '+T('add'),'eduNew','calendar','primary')+buttons('‹ '+E('home'),'eduGo','home'))+panel(E('calendar'),'<div class="toolbar"><label for="eduMonth">'+T('month')+'</label><input type="month" id="eduMonth" value="'+esc(m)+'"></div>'+entries.map(x=>row(x.date+' · '+x.title,esc(x.type)+' · '+esc(x.meta||''),x.kind==='edu'?buttons(T('edit'),'eduEdit',x.id):x.kind==='test'?buttons(T('history'),'testPreview',x.id):buttons(T('materials'),'goMaterials'))).join('')+(entries.length?'':empty()))+panel(t('स्वतंत्र वेळापत्रक नोंदी','अलग कैलेंडर रिकॉर्ड','Manual calendar entries'),eduList().filter(x=>x.kind==='calendar').map(eduRow).join('')||empty());
+}
+function eduMaterials(kind){const types=kind==='notice'?['notice']:['notes','homework'];const rows=db.materials.filter(x=>types.includes(x.kind)&&!x.archived);return eduTop(kind,'',buttons('‹ '+E('home'),'eduGo','home'))+panel(E(kind),'<div class="actions">'+types.map(k=>buttons('+ '+T(k),'materialNew',k,'primary')).join('')+'</div>'+rows.map(x=>row(x.title,esc(x.date)+' · '+esc(x.batch)+'<br>'+esc(x.text||'')+(safeUrl(x.link)?'<br><a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(x.link))+'">Open link</a>':''),buttons('WhatsApp','materialWA',x.id)+buttons(T('archive'),'archiveMaterial',x.id))).join('')+(rows.length?'':empty()));}
+function educationView(){
+ if(mode!=='coaching')return dashboard();
+ if(eduKind==='home')return eduHome();
+ if(eduKind==='student'||eduKind==='performance')return eduProfile();
+ if(eduKind==='calendar')return eduCalendar();
+ if(['notice','support'].includes(eduKind))return eduMaterials(eduKind);
+ if(!C.EDU_KINDS.includes(eduKind))return eduHome();
+ const all=eduList().filter(x=>x.kind===eduKind&&x.archived===eduArchived);
+ const list=all.filter(x=>(!eduStudent||x.studentId===eduStudent)&&(eduBatch==='all'||x.batch===eduBatch));
+ const filters='<div class="toolbar">'+(C.STUDENT_ONLY.includes(eduKind)?'<select id="eduStudent" aria-label="'+T('student')+'">'+options(eduStudentOptions(true),eduStudent)+'</select>':'<select id="eduBatch" aria-label="'+T('group')+'">'+options(eduBatches(),eduBatch)+'</select>')+'<select id="eduArchived"><option value="active" '+(!eduArchived?'selected':'')+'>'+T('active')+'</option><option value="archive" '+(eduArchived?'selected':'')+'>'+T('archived')+'</option></select></div>';
+ let summary='';
+ if(eduKind==='syllabus'){const groups=[...new Set(list.map(x=>x.batch+' · '+x.subject))];summary='<div class="edu-syllabus">'+groups.map(k=>{const arr=list.filter(x=>x.batch+' · '+x.subject===k),p=Math.round(arr.reduce((s,x)=>s+x.progress,0)/arr.length);return row(k,'<div class="edu-progress"><i style="width:'+p+'%"></i></div>'+p+'% · '+arr.filter(x=>x.progress===100).length+'/'+arr.length+' topics');}).join('')+'</div>';}
+ if(eduKind==='gallery')summary+='<div class="notice">'+esc(t('फोटो फक्त संमतीने जोडा. प्रतिमा एन्क्रिप्टेड स्थानिक व्हॉल्टमध्ये ठेवली जाते; सार्वजनिक Gallery नाही.','फोटो केवल सहमति से जोड़ें। छवि स्थानीय एन्क्रिप्टेड वॉल्ट में रहती है।','Add photos only with consent. Images remain in the local encrypted vault; there is no public gallery.'))+'</div>';
+ if(eduKind==='attender')summary+='<div class="notice">'+esc(t('ही अधिकृत व्यक्तीची नोंद आहे, ओळख पडताळणी नाही. प्रत्यक्ष सुपूर्दगीपूर्वी कर्मचारी पडताळणी आवश्यक.','यह केवल अधिकृत व्यक्ति का रिकॉर्ड है, पहचान सत्यापन नहीं।','This is a contact/authorization record, not identity verification. Staff must verify the person in real life before any handover.'))+'</div>';
+ return eduTop(eduKind,'',buttons('+ '+T('add'),'eduNew',eduKind,'primary')+buttons('‹ '+E('home'),'eduGo','home'))+panel(E(eduKind),filters+summary+(list.length?list.slice().reverse().map(eduRow).join(''):empty()));
+}
+function eduForm(kind,id=''){
+ if(mode!=='coaching'||!C.EDU_KINDS.includes(kind))return;
+ const x=id?eduGet(id):null,studentOnly=C.STUDENT_ONLY.includes(kind),teacher=kind==='teacher',syllabus=kind==='syllabus',feedback=kind==='feedback',leave=kind==='leave',attender=kind==='attender',gallery=kind==='gallery',calendar=kind==='calendar';
+ if(studentOnly&&!eduRecords().length){toast(t('प्रथम विद्यार्थी जोडा.','पहले छात्र जोड़ें।','Add an active student first.'));return;}
+ const titleLabel=teacher?t('शिक्षकाचे नाव','शिक्षक का नाम','Teacher name'):attender?t('अधिकृत व्यक्तीचे नाव','अधिकृत व्यक्ति का नाम','Attendant name'):syllabus?t('धडा / विषय भाग','पाठ / विषय भाग','Topic / chapter'):T('title');
+ const studentOpts=eduStudentOptions(false),teacherOpts=[['',t('निवडलेले नाही','नहीं चुना','Not assigned')],...eduList().filter(y=>y.kind==='teacher'&&!y.archived).map(y=>[y.id,y.title+' · '+y.subject])];
+ if(x?.teacherId&&!teacherOpts.some(y=>y[0]===x.teacherId))teacherOpts.push([x.teacherId,eduGet(x.teacherId)?.title||'Archived teacher']);
+ let form='<div class="fields">'+field(titleLabel,'edTitle',x?.title||'','text','required maxlength="180"');
+ if(studentOnly)form+=sel(T('student'),'edStudent',studentOpts,x?.studentId||eduStudent||studentOpts[0]?.[0]||'');
+ else form+=sel(T('group'),'edBatch',eduBatches(),x?.batch||eduBatch);
+ if(syllabus||teacher||feedback||['diary','achievement','activity','calendar'].includes(kind))form+=field(t('विषय','विषय','Subject'),'edSubject',x?.subject||'','text',syllabus||teacher?'required':'');
+ if(syllabus||feedback||kind==='diary')form+=sel(E('teacher'),'edTeacher',teacherOpts,x?.teacherId||'');
+ form+=field(T('date'),'edDate',x?.date||C.date(),'date','required');
+ if(leave||calendar||kind==='activity')form+=field(t('शेवटची तारीख','अंतिम तिथि','End date'),'edEnd',x?.endDate||'','date',leave?'required':'');
+ form+=sel(T('status'),'edStatus',C.EDU_STATUS[kind].map(s=>[s,eduStatus(s)]),x?.status||C.EDU_STATUS[kind][0]);
+ if(syllabus)form+=field(t('पूर्ण अभ्यासक्रम (%)','पूरा पाठ्यक्रम (%)','Progress (%)'),'edProgress',x?.progress||0,'number','required min="0" max="100" step="1"');
+ if(feedback)form+=field(t('अभिप्राय गुण (1–5)','प्रतिक्रिया अंक (1–5)','Feedback rating (1–5)'),'edProgress',x?.progress||3,'number','required min="1" max="5" step="1"');
+ if(attender||teacher)form+=field(T('phone'),'edContact',x?.contact||'','tel',attender?'required':'');
+ if(attender)form+=field(t('विद्यार्थ्याशी नाते','छात्र से संबंध','Relationship'),'edRelation',x?.relationship||'','text','required');
+ if(calendar)form+=sel(T('category'),'edCategory',['Exam','Homework','Event','Meeting','Other'],x?.category||'Exam');
+ form+=area(T('note'),'edDetail',x?.detail||'')+'</div>';
+ if(attender||gallery)form+='<label class="edu-check"><input type="checkbox" id="edConsent" '+(x?.consent?'checked':'')+' '+(gallery?'required':'')+'> '+esc(attender?t('पालकांची अधिकृत परवानगी कर्मचाऱ्याने तपासली.','अभिभावक का प्राधिकरण स्टाफ ने जांचा।','Staff verified guardian authorization.'):t('फोटो संग्रहित करण्याची आवश्यक संमती आहे.','फोटो संग्रहित करने की आवश्यक सहमति है।','Required consent to store this photo has been obtained.'))+'</label>';
+ if(gallery)form+='<label for="edImage">PNG / JPEG / WebP · max 500 KB</label><input id="edImage" type="file" accept="image/png,image/jpeg,image/webp" '+(x?'':'required')+'>';
+ modal((x?T('edit'):'+ '+T('add'))+' · '+E(kind),form,async()=>{let media=x?.media||'';if(gallery&&$('edImage').files[0]){const f=$('edImage').files[0];if(f.size>500000||!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error('Choose PNG, JPEG or WebP under 500 KB.');media=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(f);});}
+ const value=id=>$(id)?.value||'';
+ const data={kind,title:value('edTitle'),studentId:value('edStudent'),batch:value('edBatch'),subject:value('edSubject'),date:value('edDate'),endDate:value('edEnd'),status:value('edStatus'),detail:value('edDetail'),progress:value('edProgress'),contact:value('edContact'),relationship:value('edRelation'),teacherId:value('edTeacher'),category:value('edCategory'),consent:!!$('edConsent')?.checked,media};
+ await saveClose(d=>C.educationSave(d,data,id||null));});
+}
+function eduQuickStatus(id){
+ const x=eduGet(id);if(!x||x.archived)return;
+ let fields=sel(T('status'),'edQuickStatus',C.EDU_STATUS[x.kind].map(s=>[s,eduStatus(s)]),x.status);
+ if(x.kind==='syllabus')fields+=field('Progress (%)','edQuickProgress',x.progress,'number','required min="0" max="100" step="1"');
+ if(x.kind==='attender')fields+='<label class="edu-check"><input id="edQuickConsent" type="checkbox" '+(x.consent?'checked':'')+'> Staff verified guardian authorization</label>';
+ modal(T('status')+' · '+x.title,fields,()=>saveClose(d=>C.educationSave(d,{...x,status:val('edQuickStatus'),progress:x.kind==='syllabus'?val('edQuickProgress'):x.progress,consent:x.kind==='attender'?$('edQuickConsent').checked:x.consent},id)));
+}
+function eduShare(id){const x=eduGet(id),r=eduPerson(x?.studentId);if(!r||x.archived)return;wa(r.phone,profile().name+'\n'+E(x.kind)+' · '+r.name+'\n'+x.title+' · '+x.date+'\n'+eduStatus(x.status)+(x.detail?'\n'+x.detail:''));}
+function eduReport(id){const s=C.educationSummary(db,id,eduMonth||C.date().slice(0,7));const pct=x=>x===null?'—':x+'%';const report=line(T('student'),s.name)+line(T('group'),s.batch)+line(T('month'),eduMonth||C.date().slice(0,7))+line(T('attendance'),s.attendance.p+' P / '+s.attendance.a+' A / '+s.attendance.l+' L · '+pct(s.attendance.pct))+line(E('performance'),pct(s.average))+line(E('syllabus'),pct(s.syllabus))+line(T('due'),C.money(s.due))+s.scores.map(x=>line(x.title,x.marks===null?(x.absent?'AB':'—'):x.marks+'/'+x.max)).join('')+s.items.filter(x=>['achievement','feedback','diary'].includes(x.kind)).map(x=>line(E(x.kind),x.title+': '+x.detail)).join('');preview(t('मासिक पालक अहवाल','मासिक अभिभावक रिपोर्ट','Monthly parent report'),report,'',buttons('WhatsApp','eduReportWA',id));}
+function eduReportWA(id){const r=eduPerson(id),s=C.educationSummary(db,id,eduMonth||C.date().slice(0,7));wa(r.phone,profile().name+'\n'+t('मासिक प्रगती अहवाल','मासिक प्रगति रिपोर्ट','Monthly progress report')+'\n'+s.name+' · '+(eduMonth||C.date().slice(0,7))+'\n'+T('attendance')+': '+(s.attendance.pct===null?'—':s.attendance.pct+'%')+'\n'+T('tests')+': '+(s.average===null?'—':s.average+'%')+'\n'+E('syllabus')+': '+(s.syllabus===null?'—':s.syllabus+'%')+'\n'+T('due')+': '+C.money(s.due));}
+const eduActions={
+ eduGo:k=>k==='attendance'?setPage('attendance'):eduGo(k),
+ eduNew:k=>eduForm(k),eduEdit:id=>eduForm(eduGet(id)?.kind,id),eduUpdate:eduQuickStatus,eduArchive:id=>{if(mode!=='coaching'||!eduGet(id))return;if(confirm((eduGet(id).archived?T('restore'):T('archive'))+'?'))return commit(d=>C.archive(d,'education',id));},
+ eduShare,eduReport,eduReportWA,eduStudentOpen:id=>{eduGo('student');eduStudent=id;render();}
+};
+function eduChange(e){if(mode!=='coaching'||page!=='education')return;switch(e.target.id){case 'eduStudent':eduStudent=e.target.value;break;case 'eduBatch':eduBatch=e.target.value;break;case 'eduMonth':if(!/^\d{4}-\d{2}$/.test(e.target.value))return;eduMonth=e.target.value;break;case 'eduArchived':eduArchived=e.target.value==='archive';break;default:return;}render();}
+
+</script><script>
+'use strict';
+const C=Core,$=id=>document.getElementById(id),KEY='smartdesk_v8_vault',esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,key=null,salt=null,box=null,mode='coaching',page='dashboard',busy=false,lockTimer=null,toastTimer=null,query='',filter='active',batch='all',month=C.date().slice(0,7),attDay=C.date(),attBatch='all',modalSubmit=null,revision=null;
+const t=(mr,hi,en)=>({mr,hi,en}[db?.config.lang||'mr']||en),T=(k)=>labels[k]?t(...labels[k]):k;
+const labels={education:['विद्यार्थी व पालक सेवा','विद्यार्थी व अभिभावक सेवाएं','Education services'],
+dashboard:['डॅशबोर्ड','डैशबोर्ड','Dashboard'],records:['नोंदी','रिकॉर्ड','Records'],attendance:['हजेरी','उपस्थिति','Attendance'],tests:['टेस्ट व निकाल','परीक्षा व परिणाम','Tests & results'],materials:['अभ्यास साहित्य','अध्ययन सामग्री','Study materials'],enquiries:['चौकशी','पूछताछ','Enquiries'],appointments:['अपॉइंटमेंट','अपॉइंटमेंट','Appointments'],followups:['फॉलो-अप','फॉलो-अप','Follow-ups'],finance:['आर्थिक हिशोब','वित्तीय हिसाब','Finance'],settings:['सेटिंग्ज','सेटिंग्स','Settings'],audit:['बदल इतिहास','बदल इतिहास','Audit history'],add:['जोडा','जोड़ें','Add'],save:['सेव्ह करा','सेव करें','Save'],close:['बंद','बंद','Close'],name:['पूर्ण नाव','पूरा नाम','Full name'],phone:['मोबाईल नंबर','मोबाइल नंबर','Phone'],detail:['बॅच / इयत्ता','बैच / कक्षा','Batch / class'],reason:['भेटीचे कारण','भेंट का कारण','Visit reason'],date:['तारीख','तिथि','Date'],dob:['जन्मतारीख','जन्मतिथि','Date of birth'],dueDate:['फी देय तारीख','फीस देय तिथि','Payment due date'],total:['एकूण फी (₹)','कुल शुल्क (₹)','Total fee (₹)'],initial:['पहिला हप्ता (₹)','पहली किस्त (₹)','Initial payment (₹)'],method:['पेमेंट पद्धत','भुगतान विधि','Payment method'],note:['नोट','नोट','Note'],paid:['जमा','जमा','Collected'],due:['बाकी','बकाया','Balance due'],active:['सक्रिय','सक्रिय','Active'],archive:['अर्काइव्ह','आर्काइव','Archive'],restore:['पुनर्संचयित','बहाल','Restore'],archived:['अर्काइव्ह केलेले','आर्काइव','Archived'],all:['सर्व','सभी','All'],today:['आज','आज','Today'],overdue:['थकीत','अतिदेय','Overdue'],partial:['अर्धवट','आंशिक','Partial'],pending:['बाकी','बकाया','Pending'],full:['पूर्ण जमा','पूरा भुगतान','Paid'],edit:['बदल','बदलें','Edit'],receipt:['पावती','रसीद','Receipt'],payment:['हप्ता','किस्त','Payment'],history:['इतिहास','इतिहास','History'],whatsapp:['WhatsApp','WhatsApp','WhatsApp'],print:['प्रिंट / PDF','प्रिंट / PDF','Print / PDF'],expenses:['खर्च','खर्च','Expenses'],profit:['निव्वळ रोख शिल्लक','शुद्ध नकद शेष','Net cash result'],month:['महिना','महीना','Month'],search:['नाव, नंबर किंवा तपशील शोधा','नाम, नंबर या विवरण खोजें','Search name, phone or detail'],empty:['अजून नोंदी नाहीत.','अभी कोई रिकॉर्ड नहीं।','No records yet.'],title:['शीर्षक','शीर्षक','Title'],text:['मजकूर','सामग्री','Content'],amount:['रक्कम (₹)','राशि (₹)','Amount (₹)'],category:['प्रकार','श्रेणी','Category'],status:['स्थिती','स्थिति','Status'],student:['विद्यार्थी','छात्र','Student'],patient:['पेशंट','मरीज','Patient'],group:['बॅच','बैच','Batch'],notes:['नोट्स / PDF','नोट्स / PDF','Notes / PDF'],homework:['होमवर्क','गृहकार्य','Homework'],notice:['नोटीस / वेळापत्रक','सूचना / समय सारणी','Notice / timetable'],vitals:['व्हायटल्स','वाइटल्स','Vitals'],rx:['प्रिस्क्रिप्शन','प्रिस्क्रिप्शन','Prescription'],idcard:['ID कार्ड','ID कार्ड','ID card'],certificate:['प्रमाणपत्र','प्रमाणपत्र','Certificate'],progress:['प्रगती अहवाल','प्रगति रिपोर्ट','Progress report'],token:['टोकन','टोकन','Token'],backup:['एन्क्रिप्टेड बॅकअप','एन्क्रिप्टेड बैकअप','Encrypted backup'],import:['आयात','आयात','Import'],export:['निर्यात','निर्यात','Export'],saved:['सेव्ह झाले.','सेव हुआ।','Saved.']};
+const profile=()=>db.config.profiles[mode], records=()=>db.records.filter(r=>r.mode===mode),active=()=>records().filter(r=>!r.archived),get=id=>db.records.find(r=>r.id===id&&r.mode===mode), batches=()=>[...new Set(records().map(r=>r.detail).filter(Boolean))].sort();
+const buttons=(label,action,id='',cls='')=>'<button type="button" class="'+cls+'" data-action="'+action+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
+const badge=(label,cls='')=>'<span class="badge '+cls+'">'+esc(label)+'</span>';
+const empty=()=>'<div class="empty">'+esc(T('empty'))+'</div>';
+const field=(label,id,value='',type='text',extra='')=>'<div><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" value="'+esc(value)+'" '+extra+'></div>';
+const area=(label,id,value='')=>'<div class="wide"><label for="'+id+'">'+esc(label)+'</label><textarea id="'+id+'" name="'+id+'">'+esc(value)+'</textarea></div>';
+const sel=(label,id,opts,value='')=>'<div><label for="'+id+'">'+esc(label)+'</label><select id="'+id+'" name="'+id+'">'+opts.map(x=>{let a=Array.isArray(x)?x:[x,x];return '<option value="'+esc(a[0])+'" '+(String(a[0])===String(value)?'selected':'')+'>'+esc(a[1])+'</option>'}).join('')+'</select></div>';
+const options=(xs,value)=>xs.map(x=>{const a=Array.isArray(x)?x:[x,x];return '<option value="'+esc(a[0])+'" '+(String(a[0])===String(value)?'selected':'')+'>'+esc(a[1])+'</option>'}).join('');
+const val=id=>$(id).value, methods=['Cash','UPI','Card','Bank','Other'];
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4000);}
+function err(e){toast(e?.message||String(e));}
+function resetTimer(){clearTimeout(lockTimer);if(db)lockTimer=setTimeout(lock,Number(db.config.autoLock||5)*60000);}
+['pointerdown','keydown'].forEach(event=>document.addEventListener(event,resetTimer,{passive:true}));
+function getBox(){const x=localStorage.getItem(KEY);return x?JSON.parse(x):null;}
+function updateGate(){let existing=false;try{existing=!!getBox()}catch{existing=true;}$('gateTitle').textContent=existing?'Unlock your vault':'Create your vault';$('gateHelp').textContent=existing?'Enter your private passphrase.':'Use at least 10 characters and keep a backup.';$('confirmWrap').hidden=existing;$('confirmPassword').required=!existing;$('unlockButton').textContent=existing?'Unlock':'Create vault';$('recoverButton').hidden=existing;$('gateError').textContent='';}
+async function commit(fn){if(!db||busy)throw Error('Wait for the current save.');busy=true;try{const draft=C.clone(db);const result=fn(draft);if(draft.audit.length===db.audit.length){const changed=Object.keys(draft).filter(k=>k!=='audit'&&JSON.stringify(draft[k])!==JSON.stringify(db[k]));if(changed.length)C.audit(draft,'workspace.update',mode,{collections:changed});}const latest=getBox();if(latest?.revision!==revision)throw Error('Vault changed in another tab. Lock and reopen before saving.');const next=await C.seal(draft,key,salt);if(getBox()?.revision!==revision)throw Error('Vault changed in another tab.');localStorage.setItem(KEY,JSON.stringify(next));db=draft;box=next;revision=next.revision;render();return result;}finally{busy=false;}}
+async function unlock(e){e.preventDefault();if(busy)return;busy=true;$('unlockButton').disabled=true;try{const p=val('password');if(p.length<10)throw Error('Use at least 10 characters.');let existing=getBox();if(existing){const x=await C.decrypt(existing,p);({db,key,salt}=x);box=existing;}else{if(p!==val('confirmPassword'))throw Error('Passphrases do not match.');db=C.fresh();salt=crypto.getRandomValues(new Uint8Array(16));key=await C.derive(p,salt);box=await C.seal(db,key,salt);if(getBox())throw Error('Another tab created a vault.');localStorage.setItem(KEY,JSON.stringify(box));}revision=box.revision;openShell();}catch(e){db=null;key=null;salt=null;$('gateError').textContent=e.name==='OperationError'?'Incorrect passphrase or damaged vault.':e.message;}finally{busy=false;$('unlockButton').disabled=false;}}
+function openShell(){$('password').value='';$('confirmPassword').value='';$('gate').hidden=true;$('shell').hidden=false;render();resetTimer();}
+function lock(){if(busy){resetTimer();return;}clearTimeout(lockTimer);if($('modal').open)$('modal').close();$('modalBody').innerHTML='';$('main').innerHTML='';$('printArea').innerHTML='';modalSubmit=null;db=null;key=null;salt=null;box=null;revision=null;$('shell').hidden=true;$('gate').hidden=false;updateGate();}
+$('unlockForm').addEventListener('submit',unlock);
+$('recoverButton').onclick=()=>$('recoverFile').click();
+$('recoverFile').onchange=async e=>{const f=e.target.files[0];if(!f||getBox())return;try{const b=JSON.parse(await f.text());const p=val('password');if(!p)throw Error('Enter the backup passphrase first.');const x=await C.decrypt(b,p);if(getBox())throw Error('A vault already exists.');localStorage.setItem(KEY,JSON.stringify(b));({db,key,salt}=x);box=b;revision=b.revision;openShell();}catch(e){$('gateError').textContent='Backup could not be opened: '+e.message;}finally{e.target.value='';}};
+$('lock').onclick=lock;$('theme').onclick=()=>commit(d=>d.config.theme=d.config.theme==='dark'?'light':'dark').catch(err);
+$('language').onchange=()=>commit(d=>d.config.lang=val('language')).catch(err);
+window.addEventListener('storage',e=>{if(e.key===KEY&&db){toast('Vault changed in another tab. Reopen to continue.');lock();}});
+function setMode(m){eduReset();mode=m;page='dashboard';query='';filter='active';batch='all';render();}
+$('coaching').onclick=()=>setMode('coaching');$('clinic').onclick=()=>setMode('clinic');
+function setPage(p){if(p==='education')eduReset();page=p;query='';filter='active';batch='all';render();window.scrollTo(0,0);}
+const navIcons={education:'◈',dashboard:'▦',records:'☷',attendance:'✓',tests:'▤',materials:'▧',enquiries:'☎',appointments:'◷',followups:'↻',finance:'₹',settings:'⚙',audit:'◴'};
+function render(){if(!db)return;document.documentElement.lang=db.config.lang;document.body.classList.toggle('dark',db.config.theme==='dark');$('language').value=db.config.lang;$('coaching').textContent=t('🎓 क्लास / ट्युशन','🎓 क्लास / ट्यूशन','🎓 Class / Tuition');$('clinic').textContent=t('✚ क्लिनिक','✚ क्लिनिक','✚ Clinic');['coaching','clinic'].forEach(x=>$(x).classList.toggle('active',x===mode));$('brandName').textContent=profile().name;$('brandSub').textContent=profile().description||'SmartDesk Pro · v8.1.1';$('brandLogo').innerHTML=validLogo(profile().logo)?'<img alt="" src="'+esc(profile().logo)+'">':'S';$('localStatus').textContent=t('स्थानिक एन्क्रिप्टेड डेटा','स्थानीय एन्क्रिप्टेड डेटा','Local encrypted vault');const ps=['dashboard','records',...(mode==='coaching'?['education','attendance','tests','materials','enquiries']:['appointments','followups']),'finance','audit','settings'];$('nav').innerHTML=ps.map(p=>'<button class="'+(page===p?'active':'')+'" data-page="'+p+'"><span class="nav-icon">'+navIcons[p]+'</span>'+esc(T(p))+'</button>').join('');const views={education:educationView,dashboard,records:recordsView,attendance:attendanceView,tests:testsView,materials:materialsView,enquiries:enquiriesView,appointments:appointmentsView,followups:followupsView,finance:financeView,audit:auditView,settings:settingsView};$('main').innerHTML=(views[page]||dashboard)();}
+function heading(title,sub='',action=''){return '<div class="page-head"><div><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'+action+'</div>';}
+function panel(title,content,actions=''){return '<section class="panel"><div class="panel-title"><h2>'+esc(title)+'</h2>'+actions+'</div>'+content+'</section>';}
+function stat(label,value,cls=''){return '<div class="stat"><span>'+esc(label)+'</span><strong class="'+cls+'">'+esc(value)+'</strong></div>';}
+function row(title,meta,actions='',badges=''){return '<div class="item"><div style="min-width:0;flex:1"><div class="item-title">'+esc(title)+'</div><div class="item-meta">'+meta+'</div>'+badges+'</div><div class="actions">'+actions+'</div></div>';}
+function latest(collection,id){return db[collection].filter(x=>x.recordId===id).at(-1);}
+function dashboard(){const r=C.report(db,mode,C.date().slice(0,7)),due=active().filter(x=>C.overdue(x,db)),bd=active().filter(x=>x.dob?.slice(5)===C.date().slice(5)),fu=mode==='clinic'?active().filter(x=>latest('prescriptions',x.id)?.followup===C.date()):[];return heading(t('नमस्कार!','नमस्कार!','Your workspace'),(mode==='coaching'?t('क्लास व ट्युशन व्यवस्थापन','क्लास व ट्यूशन प्रबंधन','Coaching / tuition management'):t('क्लिनिक व्यवस्थापन','क्लिनिक प्रबंधन','Clinic management'))+' · '+C.date(),buttons('+ '+(mode==='coaching'?T('student'):T('patient')),'recordNew','','primary'))+'<div class="stats">'+stat(T('active'),r.count)+stat(T('paid'),C.money(r.paid),'accent')+stat(T('due'),C.money(r.due),'danger')+stat(T('overdue'),due.length,'danger')+'</div><div class="grid2"><section class="money-hero"><p>'+esc(t('या महिन्याची जमा रक्कम','इस महीने की जमा राशि','This month’s collections'))+'</p><strong>'+C.money(r.collected)+'</strong><div class="bar"><i style="width:'+Math.max(0,Math.min(100,r.collected?100*(r.collected-r.cost)/r.collected:0))+'%"></i></div><div class="mini-grid"><div><span>'+T('expenses')+'</span><b>'+C.money(r.cost)+'</b></div><div><span>'+T('profit')+'</span><b>'+C.money(r.net)+'</b></div><div><span>UPI</span><b>'+C.money(r.methods.UPI)+'</b></div></div></section>'+panel(t('आजचे अलर्ट','आज के अलर्ट','Today’s alerts'),[...due.slice(0,3).map(x=>'<div class="alert">⚠ '+esc(x.name)+' · '+C.money(C.balance(x,db).due)+'</div>'),...bd.map(x=>'<div class="alert">🎂 '+esc(x.name)+' '+buttons('WhatsApp','birthday',x.id)+'</div>'),...fu.map(x=>'<div class="alert">📅 '+esc(x.name)+' '+buttons('WhatsApp','followRemind',x.id)+'</div>')].join('')||'<div class="muted">'+esc(t('सध्या अलर्ट नाहीत.','अभी अलर्ट नहीं हैं।','No alerts right now.'))+'</div>')+'</div>'+panel(t('अलीकडील नोंदी','हाल के रिकॉर्ड','Recent records'),active().slice().reverse().slice(0,5).map(recordRow).join('')||empty(),buttons(T('all'),'goRecords'))+panel(t('द्रुत कामे','त्वरित कार्य','Quick actions'),'<div class="actions">'+[...((mode==='coaching')?[[T('education'),'goEducation'],[T('attendance'),'goAttendance'],[T('tests'),'goTests'],[T('materials'),'goMaterials'],[T('enquiries'),'goEnquiries']]:[[T('appointments'),'goAppointments'],[T('followups'),'goFollowups']]),[T('finance'),'goFinance'],[T('backup'),'backup']].map(a=>buttons(a[0],a[1])).join('')+'</div>');}
+function recordRow(r){const b=C.balance(r,db),st=b.due===0?T('full'):b.paid?T('partial'):T('pending');const tags=badge(st,b.due===0?'':b.paid?'warn':'red')+(C.overdue(r,db)?badge(T('overdue'),'red'):'')+(r.archived?badge(T('archived'),'gray'):'')+(mode==='clinic'&&r.token?badge('T-'+r.token,'gray'):'');const actions=r.archived?buttons(T('restore'),'archiveRecord',r.id)+buttons(T('history'),'history',r.id):buttons(T('edit'),'recordEdit',r.id)+buttons(T('payment'),'pay',r.id)+buttons(T('receipt'),'receipt',r.id)+buttons('WhatsApp','remind',r.id)+(mode==='coaching'?buttons(t('विद्यार्थी डॅशबोर्ड','छात्र डैशबोर्ड','Student dashboard'),'eduStudentOpen',r.id)+buttons(T('idcard'),'idcard',r.id)+buttons(T('certificate'),'certificate',r.id)+buttons(T('progress'),'progress',r.id):buttons(T('vitals'),'vitals',r.id)+buttons(T('rx'),'rx',r.id))+buttons(T('history'),'history',r.id)+buttons(T('archive'),'archiveRecord',r.id);return row(r.name,esc(r.phone)+' · '+esc(r.detail||'—')+' · '+esc(r.date)+'<br>'+esc(T('paid'))+' '+C.money(b.paid)+' · '+esc(T('due'))+' '+C.money(b.due),actions,tags);}
+function recordsView(){const q=query.toLowerCase(),list=records().filter(r=>{const b=C.balance(r,db);return (filter==='archived'?r.archived:!r.archived)&&(filter!=='today'||r.date===C.date())&&(filter!=='overdue'||C.overdue(r,db))&&(filter!=='paid'||b.due===0)&&(filter!=='partial'||(b.paid>0&&b.due>0))&&(filter!=='pending'||(b.paid===0&&b.due>0))&&(batch==='all'||r.detail===batch)&&[r.name,r.phone,r.detail,r.note].some(x=>String(x||'').toLowerCase().includes(q));});return heading(T('records'),mode==='coaching'?T('student'):T('patient'),buttons('+ '+T('add'),'recordNew','','primary'))+panel(T('records'),'<div class="toolbar"><input id="search" placeholder="'+esc(T('search'))+'" value="'+esc(query)+'"><select id="recordFilter" aria-label="'+T('status')+'">'+options([['active',T('active')],['today',T('today')],['overdue',T('overdue')],['paid',T('full')],['partial',T('partial')],['pending',T('pending')],['archived',T('archived')]],filter)+'</select><select id="batchFilter" aria-label="'+T('group')+'">'+options([['all',T('all')],...batches()],batch)+'</select></div><div class="actions">'+buttons('Quick Paste / CSV','importCsv')+buttons('CSV '+T('export'),'exportCsv')+buttons(t('फी रिमाइंडर','फीस रिमाइंडर','Fee reminders'),'bulk')+'</div><div id="recordResults">'+(list.slice().reverse().map(recordRow).join('')||empty())+'</div>');}
+function safeUrl(s){try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}}
+function validLogo(s){return typeof s==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s);}
+function modal(title,content,submit=null,submitLabel=T('save')){modalSubmit=submit;$('modalTitle').textContent=title;$('modalBody').innerHTML=submit?'<form id="modalForm">'+content+'<div class="modal-actions">'+buttons(T('close'),'close')+'<button class="primary" type="submit">'+esc(submitLabel)+'</button></div></form>':content;if(!$('modal').open)$('modal').showModal();if(submit)$('modalForm').onsubmit=async e=>{e.preventDefault();if(busy)return;const b=e.submitter;if(b)b.disabled=true;try{await modalSubmit(new FormData(e.target));}catch(e){err(e);}finally{if(b)b.disabled=false;}};}
+function closeModal(){$('modal').close();$('modalBody').innerHTML='';modalSubmit=null;}
+$('closeModal').onclick=closeModal;$('modal').addEventListener('close',()=>{modalSubmit=null;$('modalBody').innerHTML='';});
+async function saveClose(fn){await commit(fn);closeModal();toast(T('saved'));}
+function speak(id){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){$(id).focus();toast(t('कीबोर्डवरील माईक वापरा.','कीबोर्ड का माइक उपयोग करें।','Use your keyboard dictation instead.'));return;}if(!confirm('Voice recognition may send audio to your browser speech provider. Continue?'))return;const rec=new S();rec.lang=({mr:'mr-IN',hi:'hi-IN',en:'en-IN'})[db.config.lang];rec.onresult=e=>$(id).value=e.results[0][0].transcript;rec.onerror=()=>toast('Voice recognition unavailable.');rec.start();}
+function recordForm(id=''){const r=id?get(id):null;modal(r?T('edit'):(mode==='coaching'?T('student'):T('patient')), '<div class="fields">'+field(T('name'),'rname',r?.name,'text','required maxlength="150"')+field(T('phone'),'rphone',r?.phone,'tel','required')+field(T(mode==='coaching'?'detail':'reason'),'rdetail',r?.detail)+field(T('date'),'rdate',r?.date||C.date(),'date','required')+field(T('dueDate'),'rdue',r?.dueDate,'date')+field(T('dob'),'rdob',r?.dob,'date')+field(T('total'),'rtotal',r?r.total/100:0,'number','min="0" step=".01" required')+(!r?field(T('initial'),'rinitial',0,'number','min="0" step=".01"')+sel(T('method'),'rmethod',methods,'Cash'):'')+area(T('note'),'rnote',r?.note)+'</div><div class="actions">'+buttons('🎤 '+T('name'),'voice','rname')+buttons('🎤 '+T('note'),'voice','rnote')+'</div>',async()=>saveClose(d=>C.upsertRecord(d,mode,{name:val('rname'),phone:val('rphone'),detail:val('rdetail'),date:val('rdate'),dueDate:val('rdue'),dob:val('rdob'),note:val('rnote'),total:val('rtotal'),initial:r?'0':val('rinitial'),method:r?'Cash':val('rmethod')},id||null)));}
+function payForm(id){const r=get(id),b=C.balance(r,db);modal(T('payment')+' · '+r.name,'<div class="notice">'+T('due')+' '+C.money(b.due)+'</div><div class="fields">'+field(T('amount'),'pamount',b.due/100,'number','min=".01" step=".01" required')+field(T('date'),'pdate',C.date(),'date','required')+sel(T('method'),'pmethod',methods,'Cash')+field(T('note'),'pnote')+'</div>',()=>saveClose(d=>C.payment(d,id,val('pamount'),val('pdate'),val('pmethod'),val('pnote'))));}
+function history(id){const r=get(id),ps=db.payments.filter(p=>p.recordId===id),as=C.currentAttendance(db,id),ts=db.tests.filter(x=>x.scores.some(s=>s.id===id)),vs=db.vitals.filter(x=>x.recordId===id),rx=db.prescriptions.filter(x=>x.recordId===id);modal(T('history')+' · '+r.name,panel(T('payment'),ps.map(p=>row(C.money(p.amount),esc(p.date)+' · '+esc(p.method)+' · '+esc(p.note||''),buttons(T('receipt'),'receiptPayment',p.id)+(p.amount>0&&!ps.some(x=>x.reverses===p.id)?buttons(t('रिव्हर्स','रिवर्स','Reverse'),'reversePayment',p.id):''))).join('')||empty())+(mode==='coaching'?panel(T('attendance'),as.map(a=>row(a.date,esc(a.status))).join('')||empty())+panel(T('tests'),ts.map(x=>row(x.title,esc(x.date)+' · '+esc(x.scores.find(s=>s.id===id)?.marks??'AB')+'/'+esc(x.max))).join('')||empty()):panel(T('vitals'),vs.map(x=>row(x.date,esc([x.bp,x.sugar,x.temp,x.weight].filter(Boolean).join(' · ')))).join('')||empty())+panel(T('rx'),rx.map(x=>row(x.date,esc(x.diagnosis),buttons(T('print'),'rxPreview',x.id))).join('')||empty())));}
+function download(content,name,type='application/json'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+function wa(phone,msg){if(!confirm(t('WhatsApp मध्ये हा संदेश उघडायचा? पाठवण्यापूर्वी प्राप्तकर्ता तपासा.','WhatsApp में संदेश खोलें? भेजने से पहले प्राप्तकर्ता जांचें।','Open WhatsApp? Verify the recipient before sending.')))return;const d=phone?C.phone(phone):'';window.open('https://wa.me/'+(d.length===10?'91'+d:d)+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');}
+function reminder(r){const b=C.balance(r,db);return profile().name+'\n'+r.name+'\n'+T('total')+': '+C.money(r.total)+'\n'+T('paid')+': '+C.money(b.paid)+'\n'+T('due')+': '+C.money(b.due);}
+function receiptShell(title,content){return '<div class="receipt" id="printContent">'+(validLogo(profile().logo)?'<img alt="" src="'+esc(profile().logo)+'">':'')+'<h2>'+esc(profile().name)+'</h2><p style="text-align:center">'+esc(profile().description)+'</p><h3>'+esc(title)+'</h3>'+content+'</div>';}
+const line=(label,v)=>'<div class="line"><span>'+esc(label)+'</span><b>'+esc(v)+'</b></div>';
+function qr(text){const root=$('qrTarget');if(!root)return;try{const q=new LocalQR(-1,1);q.addData(text);q.make();const n=q.getModuleCount(),canvas=document.createElement('canvas'),s=5;canvas.width=canvas.height=(n+8)*s;canvas.setAttribute('aria-label','QR code');const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='black';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))ctx.fillRect((c+4)*s,(r+4)*s,s,s);root.append(canvas);}catch(e){root.textContent='QR unavailable';}}
+function preview(title,content,qrValue='',more=''){modal(title,receiptShell(title,content+(qrValue?'<div id="qrTarget"></div>':''))+'<div class="modal-actions">'+buttons(T('print'),'print')+more+'</div>');if(qrValue)qr(qrValue);}
+function receipt(id,paymentId=null){const r=get(id),b=C.balance(r,db),p=db.payments.find(x=>x.id===paymentId);const upi=String(profile().upi||'');let qrValue='';if(!p&&b.due>0&&/^[\w.-]+@[\w.-]+$/.test(upi))qrValue='upi://pay?pa='+encodeURIComponent(upi)+'&pn='+encodeURIComponent(profile().name)+'&am='+(b.due/100).toFixed(2)+'&cu=INR';preview(T('receipt'),line(T('name'),r.name)+line(T('phone'),r.phone)+line(T('date'),p?.date||C.date())+line('Ref',p?.id||r.id)+(p?line(T('payment'),C.money(p.amount))+line(T('method'),p.method):line(T('total'),C.money(r.total)))+line(T('paid'),C.money(b.paid))+line(T('due'),C.money(b.due))+(qrValue?'<p class="small">UPI: '+esc(upi)+' · Verify recipient and amount before paying. Payment is not auto-confirmed.</p>':''),qrValue);}
+function print(){const source=$('printContent');if(!source)return;const copy=source.cloneNode(true);for(const [i,c] of [...source.querySelectorAll('canvas')].entries()){const dest=copy.querySelectorAll('canvas')[i],im=document.createElement('img');im.src=c.toDataURL();im.style.maxWidth='180px';im.style.maxHeight='180px';dest.replaceWith(im);}$('printArea').replaceChildren(copy);window.print();}
+function idcard(id){const r=get(id);preview(T('idcard'),line(T('name'),r.name)+line(T('group'),r.detail)+line('ID',r.id.slice(0,12)), 'SD8:'+r.id);}
+function certificate(id){const r=get(id);modal(T('certificate'),field(t('प्रमाणपत्राचे कारण','प्रमाणपत्र का कारण','Certificate reason'),'certreason',t('उत्कृष्ट कामगिरीबद्दल','उत्कृष्ट प्रदर्शन के लिए','For excellent performance'))+'<div class="modal-actions">'+buttons(t('पूर्वावलोकन','पूर्वावलोकन','Preview'),'certPreview',id,'primary')+'</div>');}
+function progress(id){const r=get(id),a=C.attStats(db,id),b=C.balance(r,db),ts=db.tests.filter(x=>!x.archived&&x.scores.some(s=>s.id===id));preview(T('progress'),line(T('name'),r.name)+line(T('group'),r.detail)+line(T('attendance'),a.p+' P · '+a.a+' A · '+a.l+' L · '+a.pct+'%')+line(T('paid'),C.money(b.paid))+line(T('due'),C.money(b.due))+ts.map(x=>line(x.title,String(x.scores.find(s=>s.id===id).marks??'AB')+'/'+x.max)).join(''),'',buttons('WhatsApp','progressWA',id));}
+function attendanceView(){const list=active().filter(r=>attBatch==='all'||r.detail===attBatch);return heading(T('attendance'),t('दैनिक आणि वार्षिक हजेरी','दैनिक और वार्षिक उपस्थिति','Daily and yearly attendance'))+panel(T('attendance'),'<div class="toolbar"><input id="attDay" type="date" value="'+esc(attDay)+'"><select id="attBatch">'+options([['all',T('all')],...batches()],attBatch)+'</select></div><div class="actions">'+buttons(t('सर्व हजर','सभी उपस्थित','All present'),'allPresent')+buttons(t('दैनिक रिपोर्ट','दैनिक रिपोर्ट','Daily report'),'attReport','daily')+buttons(t('वार्षिक रिपोर्ट','वार्षिक रिपोर्ट','Yearly report'),'attReport','year')+'</div>'+list.map(r=>{const a=C.currentAttendance(db,r.id).find(x=>x.date===attDay),s=C.attStats(db,r.id,attDay.slice(0,4));return row(r.name,esc(r.detail)+' · '+s.p+' P / '+s.a+' A / '+s.l+' L · '+s.pct+'%',buttons('P','attP',r.id)+buttons('A','attA',r.id)+buttons('L','attL',r.id)+buttons('WhatsApp','absentWA',r.id),badge(a?.status||'—',a?.status==='A'?'red':''))}).join('')+(list.length?'':empty()));}
+function attReport(type){const list=active().filter(r=>attBatch==='all'||r.detail===attBatch);let txt=profile().name+'\n'+T('attendance')+' · '+(type==='year'?attDay.slice(0,4):attDay)+'\n';for(const r of list){const a=C.currentAttendance(db,r.id).find(x=>x.date===attDay),s=C.attStats(db,r.id,attDay.slice(0,4));txt+=r.name+': '+(type==='year'?s.p+' P / '+s.a+' A / '+s.l+' L ('+s.pct+'%)':a?.status||'—')+'\n';}modal(T('attendance'),receiptShell(T('attendance'),'<pre>'+esc(txt)+'</pre>')+'<div class="modal-actions">'+buttons(T('print'),'print')+buttons('Copy','copyPreview')+buttons('WhatsApp','attShare')+'</div>');}
+function testsView(){return heading(T('tests'),t('निकाल सेव्ह आणि प्रगती अहवाल','परिणाम सेव और प्रगति रिपोर्ट','Saved results and progress history'),buttons('+ '+T('add'),'testNew','','primary'))+panel(T('tests'),db.tests.filter(x=>x.mode==='coaching').slice().reverse().map(x=>row(x.title,esc(x.date)+' · '+esc(x.batch)+' · Max '+x.max+' · '+x.scores.length+' '+T('student'),buttons(T('history'),'testPreview',x.id)+buttons(x.archived?T('restore'):T('archive'),'archiveTest',x.id),x.archived?badge(T('archived'),'gray'):'')).join('')||empty());}
+function testNew(){modal(T('tests'),'<div class="fields">'+field(T('title'),'testTitle','','text','required')+field(T('date'),'testDate',C.date(),'date','required')+field('Max marks','testMax',30,'number','min="1" max="10000" required step=".01"')+sel(T('group'),'testBatch',[['all',T('all')],...batches()],'all')+'</div><div class="notice">Enter 0 to maximum marks. AB = absent; blank = not entered.</div><div id="testMarks"></div>',async()=>{const max=Number(val('testMax')),title=val('testTitle').trim(),date=val('testDate');if(!title||!C.validDate(date)||!Number.isFinite(max)||max<=0)throw Error('Invalid test details.');const scores=[...document.querySelectorAll('[data-mark]')].map(x=>{const v=x.value.trim().toUpperCase();if(v==='AB'||v==='A')return {id:x.dataset.mark,name:x.dataset.name,marks:null,absent:true};if(v==='')return {id:x.dataset.mark,name:x.dataset.name,marks:null,absent:false};const n=Number(v);if(!Number.isFinite(n)||n<0||n>max)throw Error('Marks must be between 0 and '+max);return {id:x.dataset.mark,name:x.dataset.name,marks:n,absent:false};});if(!scores.length)throw Error('Add students first.');await saveClose(d=>{C.add(d,'tests',{mode,title,date,batch:val('testBatch'),max,scores,archived:false});C.audit(d,'test.add',mode,{title});});});const load=()=>{$('testMarks').innerHTML=active().filter(r=>val('testBatch')==='all'||r.detail===val('testBatch')).map(r=>'<div class="item"><b>'+esc(r.name)+'</b><input aria-label="Marks '+esc(r.name)+'" style="width:120px" data-mark="'+r.id+'" data-name="'+esc(r.name)+'" placeholder="0 / AB"></div>').join('')||empty();};$('testBatch').onchange=load;load();}
+function testPreview(id){const x=db.tests.find(x=>x.id===id);let rs=x.scores.slice().sort((a,b)=>(b.marks??-1)-(a.marks??-1));preview(x.title,line(T('date'),x.date)+line(T('group'),x.batch)+'<div class="table-wrap"><table><thead><tr><th>'+T('student')+'</th><th>Marks / '+x.max+'</th><th>%</th></tr></thead><tbody>'+rs.map(s=>{const pct=s.marks===null?null:s.marks/x.max*100;return '<tr class="'+(pct===null?'':pct>=75?'result-good':pct>=50?'result-mid':'result-low')+'"><td>'+esc(s.name)+'</td><td>'+esc(s.marks??(s.absent?'AB':'—'))+'</td><td>'+esc(pct===null?'—':pct.toFixed(1)+'%')+'</td></tr>'}).join('')+'</tbody></table></div>','',buttons('Copy','copyPreview')+buttons('WhatsApp','shareTest',id));}
+function materialsView(){return heading(T('materials'),t('बॅचनुसार होमवर्क, PDF लिंक आणि नोटीस','बैच अनुसार गृहकार्य, PDF लिंक और सूचना','Homework, PDF links and notices by batch'))+panel(T('materials'),'<div class="actions">'+['homework','notes','notice'].map(k=>buttons('+ '+T(k),'materialNew',k,'primary')).join('')+'</div>'+db.materials.filter(x=>x.mode==='coaching').slice().reverse().map(x=>row(x.title,esc(T(x.kind))+' · '+esc(x.batch)+' · '+esc(x.date)+'<br>'+esc(x.text||'')+(safeUrl(x.link)?'<br><a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(x.link))+'">Open PDF / link</a>':''),buttons('WhatsApp','materialWA',x.id)+buttons(x.archived?T('restore'):T('archive'),'archiveMaterial',x.id),x.archived?badge(T('archived'),'gray'):'')).join(''));}
+function materialNew(kind){modal(T(kind),'<div class="fields">'+field(T('title'),'mtitle','','text','required')+sel(T('group'),'mbatch',[['all',T('all')],...batches()],'all')+field(T('date'),'mdate',C.date(),'date','required')+field('PDF / HTTPS link','mlink','','url')+area(T('text'),'mtext')+'</div>',()=>saveClose(d=>{const link=val('mlink');if(link&&!safeUrl(link))throw Error('Use a valid HTTP(S) link.');if(!val('mtitle').trim()||(!val('mtext').trim()&&!link))throw Error('Title and content or link are required.');C.add(d,'materials',{mode,kind,title:val('mtitle').trim(),batch:val('mbatch'),date:val('mdate'),text:val('mtext'),link,archived:false});}));}
+function enquiriesView(){return heading(T('enquiries'),t('प्रवेश चौकशी आणि स्थिती','प्रवेश पूछताछ और स्थिति','Admissions and follow-up pipeline'),buttons('+ '+T('add'),'enquiryNew','','primary'))+panel(T('enquiries'),db.enquiries.slice().reverse().map(x=>row(x.name,esc(x.phone)+' · '+esc(x.batch)+' · '+esc(x.date)+'<br>'+esc(x.note),buttons(T('status'),'enquiryStatus',x.id)+buttons('WhatsApp','enquiryWA',x.id)+buttons(x.archived?T('restore'):T('archive'),'archiveEnquiry',x.id),badge(x.status||'New')+(x.archived?badge(T('archived'),'gray'):''))).join('')||empty());}
+function enquiryNew(){modal(T('enquiries'),'<div class="fields">'+field(T('name'),'ename','','text','required')+field(T('phone'),'ephone','','tel','required')+field(T('group'),'ebatch')+field(T('date'),'edate',C.date(),'date','required')+area(T('note'),'enote')+'</div>',()=>saveClose(d=>C.add(d,'enquiries',{mode:'coaching',name:val('ename').trim(),phone:C.phone(val('ephone')),batch:val('ebatch'),date:val('edate'),note:val('enote'),status:'New',archived:false})));}
+function enquiryStatus(id){const x=db.enquiries.find(x=>x.id===id);modal(T('status'),sel(T('status'),'enqStatus',['New','Contacted','Admitted','On hold','Closed'],x.status),()=>saveClose(d=>{const row=d.enquiries.find(a=>a.id===id);C.audit(d,'enquiry.status',mode,{id,from:row.status,to:val('enqStatus')});row.status=val('enqStatus');}));}
+function appointmentsView(){const all=db.appointments.filter(a=>!a.archived).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));const today=active().filter(r=>r.date===C.date()).sort((a,b)=>a.token-b.token);return heading(T('appointments'),t('आजची टोकन रांग आणि आगामी भेटी','आज की टोकन कतार और आगामी भेंट','Daily token queue and scheduled visits'),buttons('+ '+T('add'),'appointmentNew','','primary'))+panel(t('आजची रांग','आज की कतार','Today’s queue'),today.map(r=>row('T-'+r.token+' · '+r.name,esc(r.detail),buttons(T('vitals'),'vitals',r.id)+buttons(T('rx'),'rx',r.id))).join('')||empty())+panel(T('appointments'),all.map(a=>row((get(a.recordId)?.name||'—')+' · '+a.date+' '+a.time,esc(a.reason)+' · '+esc(a.status),buttons(T('status'),'appointmentStatus',a.id)+buttons('WhatsApp','appointmentWA',a.id)+buttons(T('archive'),'archiveAppointment',a.id))).join('')||empty())+panel(T('archived'),db.appointments.filter(a=>a.archived).map(a=>row(a.date+' '+a.time,esc(a.reason),buttons(T('restore'),'archiveAppointment',a.id))).join('')||empty());}
+function appointmentNew(){if(!active().length)return recordForm();modal(T('appointments'),'<div class="fields">'+sel(T('patient'),'apptPatient',active().map(r=>[r.id,r.name]),active()[0].id)+field(T('date'),'apptDate',C.date(),'date','required')+field(t('वेळ','समय','Time'),'apptTime','09:00','time','required')+field(T('reason'),'apptReason')+'</div>',()=>saveClose(d=>{const day=val('apptDate'),time=val('apptTime');if(!C.validDate(day)||!/^\d\d:\d\d$/.test(time))throw Error('Invalid appointment.');if(d.appointments.some(a=>!a.archived&&a.date===day&&a.time===time&&a.status==='Scheduled'))throw Error('This slot is already scheduled.');C.add(d,'appointments',{mode:'clinic',recordId:val('apptPatient'),date:day,time,reason:val('apptReason'),status:'Scheduled',archived:false,token:C.nextToken(d,day)});}));}
+function appointmentStatus(id){const a=db.appointments.find(x=>x.id===id);modal(T('status'),sel(T('status'),'appointmentStatus',['Scheduled','Arrived','Completed','Cancelled','No show'],a.status),()=>saveClose(d=>{const a=d.appointments.find(x=>x.id===id);C.audit(d,'appointment.status','clinic',{id,from:a.status,to:val('appointmentStatus')});a.status=val('appointmentStatus');}));}
+function followupsView(){const rows=active().map(r=>({r,p:latest('prescriptions',r.id)})).filter(x=>x.p?.followup).sort((a,b)=>a.p.followup.localeCompare(b.p.followup));return heading(T('followups'),t('पुढील तपासणीची यादी','अगली जांच की सूची','Follow-up dates and reminders'))+panel(T('followups'),rows.map(({r,p})=>row(r.name,esc(p.followup),buttons('WhatsApp','followRemind',r.id)+buttons(T('rx'),'rx',r.id),badge(p.followup<C.date()?T('overdue'):p.followup===C.date()?T('today'):p.followup,p.followup<C.date()?'red':''))).join('')||empty());}
+function vitals(id){const r=get(id);if(mode!=='clinic'||!r)return;modal(T('vitals')+' · '+r.name,'<div class="notice">Clinician-entered measurements only. No automated interpretation or diagnosis.</div><div class="fields">'+field(T('date'),'vdate',C.date(),'date','required')+field('BP (mmHg)','vbp')+field('Blood sugar (value + unit)','vsugar')+field('Temperature (value + unit)','vtemp')+field('Weight (kg)','vweight')+field('Pulse (bpm)','vpulse')+field('SpO₂ (%)','vspo')+area(T('note'),'vnote')+'</div>',()=>saveClose(d=>C.add(d,'vitals',{mode:'clinic',recordId:id,date:val('vdate'),bp:val('vbp'),sugar:val('vsugar'),temp:val('vtemp'),weight:val('vweight'),pulse:val('vpulse'),spo:val('vspo'),note:val('vnote')})));}
+function rx(id){const r=get(id);if(mode!=='clinic'||!r)return;modal(T('rx')+' · '+r.name,'<div class="notice">Draft only. Enter only information supplied by a qualified treating clinician. No medicine or dose suggestions. The printed draft requires clinician review and signature.</div><div class="fields">'+field(T('date'),'rxdate',C.date(),'date','required')+field('Clinician name','rxdoc','','text','required')+field('Registration number','rxreg',profile().registration,'text','required')+field('Clinical assessment','rxdiagnosis')+area('Prescribed medicine, dose, instructions (clinician entered)','rxmeds')+area('Advice','rxadvice')+field('Follow-up','rxfollow','', 'date')+'</div><label><input type="checkbox" id="rxack" style="width:auto" required> I confirm this text was provided or reviewed by the treating clinician.</label>',async()=>{let p;await commit(d=>{p=C.add(d,'prescriptions',{mode:'clinic',recordId:id,date:val('rxdate'),clinician:val('rxdoc'),registration:val('rxreg'),diagnosis:val('rxdiagnosis'),meds:val('rxmeds'),advice:val('rxadvice'),followup:val('rxfollow'),status:'draft'});C.audit(d,'prescription.draft','clinic',{id:p.id});});rxPreview(p.id);});}
+function rxPreview(id){const p=db.prescriptions.find(x=>x.id===id),r=get(p.recordId),v=latest('vitals',r.id);preview(T('rx')+' · DRAFT',line(T('patient'),r.name)+line(T('date'),p.date)+line('Clinician',p.clinician||'Not recorded')+line('Registration',p.registration||'Not recorded')+(v?line('Latest vitals', [v.bp,v.sugar,v.temp,v.weight].filter(Boolean).join(' · ')):'')+line('Assessment',p.diagnosis||'')+'<h3>℞</h3><pre>'+esc(p.meds||'')+'</pre><pre>'+esc(p.advice||'')+'</pre>'+line('Follow-up',p.followup||'—')+'<p>Draft — not valid until reviewed and signed by the treating clinician.</p><p style="text-align:right">Clinician signature: __________________</p>','',buttons('WhatsApp draft','rxWA',id));}
+function financeView(){const r=C.report(db,mode,month),p=db.payments.filter(x=>x.mode===mode&&x.date.startsWith(month)).slice().reverse(),e=db.expenses.filter(x=>x.mode===mode&&x.date.startsWith(month)).slice().reverse();return heading(T('finance'),t('प्रत्यक्ष पेमेंट तारखेनुसार हिशोब','वास्तविक भुगतान तिथि अनुसार हिसाब','Cash-based reports by actual transaction date'),buttons('+ '+T('expenses'),'expenseNew','','primary'))+'<div class="toolbar"><label for="financeMonth">'+T('month')+'</label><input id="financeMonth" type="month" value="'+esc(month)+'"></div><div class="stats">'+stat(T('paid'),C.money(r.collected),'accent')+stat(T('expenses'),C.money(r.cost),'danger')+stat(T('profit'),C.money(r.net))+stat(T('due'),C.money(r.due))+'</div>'+panel(t('पेमेंट पद्धती','भुगतान विधियां','Payment methods'),'<div class="stats">'+Object.entries(r.methods).map(([m,n])=>stat(m,C.money(n))).join('')+'</div>')+panel(T('payment'),p.map(x=>row(C.money(x.amount),esc(get(x.recordId)?.name||'—')+' · '+esc(x.method)+' · '+esc(x.date),buttons(T('receipt'),'receiptPayment',x.id)+(x.amount>0&&!db.payments.some(a=>a.reverses===x.id)?buttons('Reverse','reversePayment',x.id):''))).join('')||empty(),buttons('CSV','exportFinance'))+panel(T('expenses'),e.map(x=>row(x.title,C.money(x.amount)+' · '+esc(x.date)+' · '+esc(x.category),buttons(x.archived?T('restore'):T('archive'),'archiveExpense',x.id),x.archived?badge(T('archived'),'gray'):x.legacyUnassigned?badge('Legacy / verify mode','warn'):'')).join('')||empty());}
+function expenseNew(){modal(T('expenses'),'<div class="fields">'+field(T('title'),'exTitle','','text','required')+field(T('amount'),'exAmount','','number','min=".01" step=".01" required')+field(T('date'),'exDate',C.date(),'date','required')+sel(T('category'),'exCategory',['Rent','Salary','Utilities','Supplies','Medicine','Other'],'Other')+area(T('note'),'exNote')+'</div>',()=>saveClose(d=>{const a=C.paise(val('exAmount'));if(a<=0)throw Error('Enter a positive expense.');C.add(d,'expenses',{mode,title:val('exTitle').trim(),amount:a,date:val('exDate'),category:val('exCategory'),note:val('exNote'),archived:false});}));}
+function importCsv(){modal('Quick Paste / CSV','<p class="notice">CSV column order: Name,Phone,Detail,Total,Paid,Balance,Date,Note,PayMode,DueDate,DOB. Quick Paste without a header: name, phone, detail, total, paid.</p><label for="csvFile">CSV file (optional)</label><input id="csvFile" type="file" accept=".csv,text/csv"><textarea id="csvText" rows="8" placeholder="Demo Student,9000000001,9th,15000,5000"></textarea><p class="small muted">Invalid rows are rejected; the import is saved only if every row is valid. Duplicate names and phones are flagged.</p>',async()=>{const f=$('csvFile').files[0],raw=f?await f.text():val('csvText'),rows=C.csvParse(raw.replace(/^\uFEFF/,'')).filter(r=>r.length);if(!rows.length)throw Error('No data.');const header=rows[0][0].trim().toLowerCase()==='name';if(header)rows.shift();if(!rows.length)throw Error('No records.');await saveClose(d=>{for(const [i,c] of rows.entries()){try{const ph=C.phone(c[1]);if(d.records.some(x=>x.mode===mode&&x.phone===ph&&x.name.toLowerCase()===c[0].trim().toLowerCase()))throw Error('Possible duplicate.');C.upsertRecord(d,mode,{name:c[0],phone:ph,detail:c[2],total:c[3]||'0',initial:c[4]||'0',date:header&&c[6]?c[6]:C.date(),note:header?c[7]:'',method:header&&methods.includes(c[8])?c[8]:'Other',dueDate:header?c[9]:'',dob:header?c[10]:''});}catch(e){throw Error('Row '+(i+1)+': '+e.message);}}});});}
+function exportCsv(){if(!confirm('CSV is unencrypted and contains personal data. Export only to trusted storage?'))return;download('\uFEFF'+C.csv([['Name','Phone','Detail','Total','Paid','Balance','Date','Note','PayMode','DueDate','DOB','Archived'],...records().map(r=>{const b=C.balance(r,db);return [r.name,r.phone,r.detail,r.total/100,b.paid/100,b.due/100,r.date,r.note,'Other',r.dueDate,r.dob,r.archived];})]),'SmartDesk_'+mode+'.csv','text/csv');}
+function bulk(){modal(t('फी रिमाइंडर','फीस रिमाइंडर','Fee reminders'),active().filter(r=>C.balance(r,db).due>0).map(r=>row(r.name,C.money(C.balance(r,db).due),buttons('WhatsApp','remind',r.id))).join('')||empty());}
+function auditView(){return heading(T('audit'),t('नोंदी हटवण्याऐवजी इतिहास जतन केला जातो.','रिकॉर्ड हटाने के बजाय इतिहास रखा जाता है।','Archive instead of deleting; history is retained.'))+panel(T('audit'),db.audit.filter(a=>[mode,'system'].includes(a.mode)).slice().reverse().map(a=>row(a.action,esc(a.created)+' · '+esc(a.mode),buttons(T('history'),'auditDetail',a.id))).join('')||empty())+panel('Backup conflicts',db.conflicts.map(a=>row(a.collection,esc(a.created),buttons(T('history'),'conflictDetail',a.id))).join('')||empty());}
+function settingsView(){const p=profile();return heading(T('settings'),t('व्यवसाय माहिती, डेटा सुरक्षा आणि बॅकअप','व्यवसाय जानकारी, डेटा सुरक्षा और बैकअप','Business profile, security and backup'))+panel(t('व्यवसाय प्रोफाइल','व्यवसाय प्रोफाइल','Business profile'),'<div class="fields">'+field(T('name'),'profileName',p.name,'text','required')+field(t('पत्ता / वर्णन','पता / विवरण','Address / description'),'profileDesc',p.description)+field('UPI ID','profileUpi',p.upi)+field('Clinic registration (optional)','profileReg',p.registration)+ '<div class="wide"><label for="profileLogo">Logo (PNG / JPEG / WebP; max 500 KB)</label><input id="profileLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>'+sel('Auto-lock (minutes)','autoLock',[1,5,10,15],db.config.autoLock)+'</div><div class="modal-actions">'+buttons(t('लोगो काढा','लोगो हटाएं','Remove logo'),'removeLogo')+buttons(T('save'),'saveProfile','','primary')+'</div>')+panel(T('backup'),'<div class="notice">Backups retain encrypted data and require your passphrase. Never commit backups, patient data, student records, passwords, or CSV exports to GitHub.</div><div class="actions">'+buttons(T('backup'),'backup','','primary')+buttons(t('बॅकअप एकत्र करा','बैकअप मर्ज करें','Merge encrypted backup'),'restoreBackup')+buttons('Import v6.6 JSON','legacyImport')+buttons(t('पासफ्रेज बदला','पासफ्रेज बदलें','Change passphrase'),'changePass')+'</div>')+panel('Privacy / deployment','<p class="muted">Local single-device workspace. No server, cloud synchronization, verified staff roles, certified medical workflow, or automatic payment confirmation. Browser speech recognition and WhatsApp are optional external services. Keep regular encrypted backups.</p>');}
+async function saveProfile(){const p={name:val('profileName').trim(),description:val('profileDesc'),upi:val('profileUpi').trim(),registration:val('profileReg')},autoLock=Number(val('autoLock')),f=$('profileLogo').files[0];if(!p.name)throw Error('Business name required.');if(p.upi&&!/^[\w.-]+@[\w.-]+$/.test(p.upi))throw Error('Invalid UPI ID.');if(f){if(f.size>500000||!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error('Choose a PNG/JPEG/WebP up to 500 KB.');p.logo=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(f);});if(!validLogo(p.logo))throw Error('Invalid image.');}await commit(d=>{C.audit(d,'profile.edit',mode,{before:d.config.profiles[mode],after:p});d.config.profiles[mode]={...d.config.profiles[mode],...p};d.config.autoLock=autoLock;});resetTimer();toast(T('saved'));}
+function backup(){download(JSON.stringify(box,null,2),'SmartDesk_'+C.date()+'.backup.json');toast(T('backup'));}
+function restoreBackup(){modal(T('backup'),'<p class="notice">Merge keeps existing records. Conflicting versions are preserved in Audit history; invalid combined balances are rejected without replacing data.</p><label for="backupFile">Encrypted backup</label><input type="file" id="backupFile" accept=".json" required>'+field('Backup passphrase','backupPass','','password','required'),async()=>{const f=$('backupFile').files[0];if(!f)throw Error('Choose a backup.');const x=await C.decrypt(JSON.parse(await f.text()),val('backupPass'));const result=await commit(d=>C.merge(d,x.db));closeModal();toast('Merged '+result.added+' · Conflicts '+result.conflicts);},'Merge');}
+function legacyImport(){modal('Import v6.6 JSON','<p class="notice">Original legacy fields are retained in the encrypted migration history, except the old PIN. The old app did not track payment dates or expense business type; opening payments use record dates, legacy expenses enter coaching as unassigned. Review them before use.</p><label for="legacyFile">v6.6 JSON backup</label><input type="file" id="legacyFile" accept=".json" required>',async()=>{const f=$('legacyFile').files[0];if(!f)throw Error('Choose file.');const old=JSON.parse(await f.text());const result=await commit(d=>C.legacy(d,old));closeModal();toast('Imported '+result.count+' · Skipped '+result.skipped);},'Import');}
+function changePass(){modal('Change passphrase','<div class="fields">'+field('Current passphrase','oldPass','','password','required')+field('New passphrase (10+ characters)','newPass','','password','required minlength="10"')+field('Confirm new passphrase','newConfirm','','password','required')+'</div>',async()=>{if(val('newPass').length<10||val('newPass')!==val('newConfirm'))throw Error('Passphrases must match and be 10+ characters.');if(busy)return;busy=true;try{await C.decrypt(box,val('oldPass'));if(getBox()?.revision!==revision)throw Error('Vault changed.');const newSalt=crypto.getRandomValues(new Uint8Array(16)),newKey=await C.derive(val('newPass'),newSalt),next=await C.seal(db,newKey,newSalt);if(getBox()?.revision!==revision)throw Error('Vault changed.');localStorage.setItem(KEY,JSON.stringify(next));key=newKey;salt=newSalt;box=next;revision=next.revision;closeModal();toast('Passphrase changed. Create a new backup.');}finally{busy=false;}});}
+const actions={...eduActions,goEducation:()=>setPage('education'),
+recordNew:()=>recordForm(),recordEdit:recordForm,pay:payForm,receipt:id=>receipt(id),history,idcard,certificate,progress,vitals,rx,rxPreview,
+certPreview:id=>{const r=get(id),reason=val('certreason');preview(T('certificate'),'<div class="certificate"><h2>'+esc(r.name)+'</h2><p>'+esc(r.detail)+'</p><p>'+esc(reason)+'</p><p>'+esc(C.date())+'</p><p>Authorized signature __________________</p></div>');},
+progressWA:id=>{const r=get(id),a=C.attStats(db,id);wa(r.phone,profile().name+'\n'+T('progress')+'\n'+r.name+'\n'+T('attendance')+': '+a.p+' P, '+a.a+' A, '+a.pct+'%\n'+T('due')+': '+C.money(C.balance(r,db).due));},
+receiptPayment:id=>{const p=db.payments.find(x=>x.id===id);receipt(p.recordId,id);},
+reversePayment:id=>{const p=db.payments.find(x=>x.id===id);if(confirm('Reverse this payment with a new negative ledger entry?'))return commit(d=>C.payment(d,p.recordId,p.amount/100,C.date(),p.method,'Reversal',p.id)).then(()=>{if($('modal').open)history(p.recordId);toast(T('saved'));});},
+archiveRecord:id=>{const r=get(id);if(confirm((r.archived?T('restore'):T('archive'))+'?'))return commit(d=>C.archive(d,'records',id));},
+remind:id=>{const r=get(id);wa(r.phone,reminder(r));},
+birthday:id=>{const r=get(id);wa(r.phone,t('वाढदिवसाच्या हार्दिक शुभेच्छा ','जन्मदिन की शुभकामनाएं ','Happy birthday ')+r.name+'! — '+profile().name);},
+bulk,voice:speak,close:closeModal,print,copyPreview:async()=>{await navigator.clipboard.writeText($('printContent').innerText);toast('Copied.');},
+goRecords:()=>setPage('records'),goAttendance:()=>setPage('attendance'),goTests:()=>setPage('tests'),goMaterials:()=>setPage('materials'),goEnquiries:()=>setPage('enquiries'),goAppointments:()=>setPage('appointments'),goFollowups:()=>setPage('followups'),goFinance:()=>setPage('finance'),
+attP:id=>commit(d=>C.attendance(d,id,attDay,'P')),attA:id=>commit(d=>C.attendance(d,id,attDay,'A')),attL:id=>commit(d=>C.attendance(d,id,attDay,'L')),
+allPresent:()=>{if(confirm('Mark all students in the selected batch present?'))return commit(d=>active().filter(r=>attBatch==='all'||r.detail===attBatch).forEach(r=>C.attendance(d,r.id,attDay,'P')));},
+absentWA:id=>{const r=get(id),a=C.currentAttendance(db,id).find(x=>x.date===attDay);if(a?.status!=='A')throw Error('Mark absent first.');wa(r.phone,profile().name+'\n'+r.name+' · '+attDay+' · Absent');},
+attReport,attShare:()=>{if(confirm('Share attendance only with authorized recipients.'))wa('',$('printContent').innerText);},testNew,testPreview,archiveTest:id=>commit(d=>C.archive(d,'tests',id)),shareTest:id=>{const x=db.tests.find(x=>x.id===id);if(!confirm('Only share group results if appropriate permission has been obtained.'))return;wa('',profile().name+'\n'+x.title+'\n'+x.scores.map(s=>s.name+': '+(s.marks??(s.absent?'AB':'—'))+'/'+x.max).join('\n'));},
+materialNew,materialWA:id=>{const x=db.materials.find(x=>x.id===id);wa('',profile().name+'\n'+x.title+'\n'+x.batch+'\n'+x.text+'\n'+(safeUrl(x.link)||''));},archiveMaterial:id=>commit(d=>C.archive(d,'materials',id)),
+enquiryNew,enquiryStatus,enquiryWA:id=>{const x=db.enquiries.find(x=>x.id===id);wa(x.phone,profile().name+'\n'+x.name+' — '+T('enquiries'));},archiveEnquiry:id=>commit(d=>C.archive(d,'enquiries',id)),
+appointmentNew,appointmentStatus,appointmentWA:id=>{const a=db.appointments.find(x=>x.id===id),r=get(a.recordId);wa(r.phone,profile().name+'\n'+r.name+' · '+a.date+' '+a.time);},archiveAppointment:id=>commit(d=>C.archive(d,'appointments',id)),
+followRemind:id=>{const r=get(id),p=latest('prescriptions',id);wa(r.phone,profile().name+'\n'+r.name+' · Follow-up: '+p.followup);},
+rxWA:id=>{const p=db.prescriptions.find(x=>x.id===id),r=get(p.recordId);if(!confirm('This contains sensitive health information. Confirm clinician approval, patient consent and correct phone number. Draft requires clinician signature.'))return;wa(r.phone,'DRAFT — clinician signature required\n'+profile().name+'\n'+r.name+'\n'+p.date+'\n'+p.clinician+'\n'+p.meds+'\n'+p.advice);},
+expenseNew,archiveExpense:id=>commit(d=>C.archive(d,'expenses',id)),exportFinance:()=>{if(!confirm('Export unencrypted financial CSV?'))return;download(C.csv([['Date','Type','Reference','Amount INR','Method / Category','Archived'],...db.payments.filter(p=>p.mode===mode&&p.date.startsWith(month)).map(p=>[p.date,'Payment',p.id,p.amount/100,p.method,false]),...db.expenses.filter(p=>p.mode===mode&&p.date.startsWith(month)).map(p=>[p.date,'Expense',p.id,p.amount/100,p.category,p.archived])]),'SmartDesk_Finance_'+mode+'_'+month+'.csv','text/csv');},
+importCsv,exportCsv,backup,restoreBackup,legacyImport,changePass,saveProfile,removeLogo:()=>commit(d=>{C.audit(d,'logo.remove',mode,{old:d.config.profiles[mode].logo});d.config.profiles[mode].logo='';}),
+auditDetail:id=>{const a=db.audit.find(x=>x.id===id);modal(a.action,'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(a,null,2))+'</pre>');},
+conflictDetail:id=>{const a=db.conflicts.find(x=>x.id===id);modal('Preserved conflict','<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(a,null,2))+'</pre>');}
+};
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-action],[data-page]');if(!el||!db)return;if(el.dataset.page){setPage(el.dataset.page);return;}const a=actions[el.dataset.action];if(!a)return;try{await a(el.dataset.id||'');}catch(e){err(e);}});
+document.addEventListener('change',e=>{if(!db)return;eduChange(e);const v=e.target.value;switch(e.target.id){case 'recordFilter':filter=v;render();break;case 'batchFilter':batch=v;render();break;case 'attDay':attDay=v;render();break;case 'attBatch':attBatch=v;render();break;case 'financeMonth':month=v;render();break;}});
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;const h=document.createElement('div');h.innerHTML=recordsView();$('recordResults').innerHTML=h.querySelector('#recordResults').innerHTML;}});
+updateGate();
+
 </script>
-</body>
-</html>
+</body></html>
